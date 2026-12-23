@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landed prototype</title>
+<meta name="claude:search" content="A clickable website prototype for students and newcomers in the UK, Australia and the USA, with sections for part-time jobs, rooms to rent, buying and selling second-hand items and a free stuff giveaway. Visitors pick a city, search and filter listings, open detailed listing pages, save favourites and see premium plans. Clean, photo-led marketplace design in white and deep teal, similar to a job board, room-finder and classifieds site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121414);--ink:light-dark(#17191a,#eef1f0);--soft:light-dark(#5f6664,#a3aba8);
+--line:light-dark(#e3e6e4,#2b3130);--panel:light-dark(#f4f5f3,#1a1e1d);--card:light-dark(#fff,#171a1a);
+--brand:light-dark(#0b6b61,#33c2ae);--brand-d:light-dark(#08544c,#5fd6c4);--brand-t:light-dark(#e3f2ef,#16302c);
+--hot:#e8483a;--ok:light-dark(#137a43,#55d18c);--warn:light-dark(#fff6dc,#2c2615)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Onest,Inter,sans-serif;line-height:1.1;margin:0;letter-spacing:-.01em}
+p{margin:0}
+a{color:inherit;text-decoration:none}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,3.5vw)}
+.soft{color:var(--soft)}
+.sm{font-size:14px}.xs{font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;font-weight:600;font-size:15px;background:var(--brand);color:#fff;white-space:nowrap}
+.btn:hover{background:var(--brand-d)}
+.btn.o{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.btn.o:hover{border-color:var(--ink)}
+.sel{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;padding:0 10px;font-size:16px}
+
+header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:12px;min-height:64px;padding-block:8px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-family:Onest;font-weight:800;font-size:23px;letter-spacing:-.03em}
+.logo svg{width:28px;height:28px}
+.loc{display:flex;gap:6px;align-items:center}
+.loc .sel{min-height:40px;font-size:15px}
+.sp{flex:1}
+.hlink{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border-radius:10px;font-weight:600;font-size:15px}
+.hlink:hover{background:var(--panel)}
+.cnt{background:var(--hot);color:#fff;border-radius:99px;font-size:12px;padding:0 6px;line-height:18px}
+.cats{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.cats a{flex:none;display:flex;align-items:center;gap:8px;padding:10px 14px 12px;font-weight:600;font-size:15px;color:var(--soft);border-bottom:2px solid transparent}
+.cats a:hover{color:var(--ink)}
+.cats a[aria-current=page]{color:var(--ink);border-color:var(--ink)}
+@media(max-width:700px){.hide-s{display:none}}
+
+.hero{background:var(--brand-t)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;padding-block:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,52px);font-weight:800;letter-spacing:-.03em}
+.hero .lede{font-size:18px;margin:14px 0 22px;max-width:30em;color:var(--soft)}
+.sbox{background:var(--card);border-radius:16px;box-shadow:0 10px 30px rgb(0 40 35/.1);border:1px solid var(--line);overflow:hidden}
+.seg{display:flex;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.seg button{flex:1 0 auto;padding:12px 14px;font-weight:600;font-size:14px;color:var(--soft);border-bottom:2px solid transparent;display:flex;gap:6px;align-items:center;justify-content:center}
+.seg button[aria-pressed=true]{color:var(--brand);border-color:var(--brand)}
+.sform{display:flex;gap:8px;padding:10px;align-items:center}
+.sform svg{margin-left:6px;color:var(--soft)}
+.sform input{flex:1;border:0;background:transparent;min-height:44px;font-size:16px;outline:0}
+.who{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:18px}
+.who span{font-size:14px;font-weight:600;margin-right:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 13px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:500;white-space:nowrap;flex:none}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tipline{margin-top:12px;font-size:14px;color:var(--soft);max-width:36em}
+.feed{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 10px 30px rgb(0 40 35/.08)}
+.feed h2{font-size:15px;padding:10px 10px 6px;display:flex;align-items:center;gap:8px}
+.live{width:8px;height:8px;border-radius:50%;background:#22b573;box-shadow:0 0 0 4px rgb(34 181 115/.18)}
+.frow{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 10px;border-radius:12px;width:100%;text-align:left}
+.frow:hover{background:var(--panel)}
+.frow .ph{width:72px;height:56px;border-radius:9px;overflow:hidden}
+.frow .ph svg{display:block;width:100%;height:100%}
+.frow b{display:block;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.frow .pr{font-weight:700;font-size:15px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+
+.sec{padding-block:clamp(28px,4vw,48px)}
+.sech{display:flex;align-items:end;gap:12px;margin-bottom:16px}
+.sech h2{font-size:clamp(22px,2.4vw,28px);font-weight:700;flex:1}
+.sech a{font-weight:600;font-size:15px;color:var(--brand);white-space:nowrap}
+.rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media(max-width:900px){.rail{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:minmax(240px,70%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.rail>*{scroll-snap-align:start}}
+.trust{background:var(--panel)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px}
+.tgrid svg.i{width:28px;height:28px;color:var(--brand);margin-bottom:10px}
+.tgrid h3{font-size:18px;margin-bottom:6px}
+.prem{background:var(--brand);color:#fff}
+.prem .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:36px;align-items:center}
+.prem h2{font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.02em}
+.prem p{opacity:.85;margin-top:10px;max-width:28em}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.plan{background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.18);border-radius:16px;padding:18px}
+.plan.on{background:#fff;color:#17191a}
+.plan h3{font-size:16px}
+.plan .p{font-family:Onest;font-weight:800;font-size:30px;margin-top:8px}
+.plan ul{margin:10px 0 0;padding-left:18px;font-size:14px}
+@media(max-width:860px){.prem .wrap{grid-template-columns:1fr}}
+.biz{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,3vw,32px)}
+.biz h2{font-size:clamp(22px,2.6vw,30px)}
+@media(max-width:640px){.biz{grid-template-columns:1fr}}
+
+.phead{padding-block:22px 6px}
+.crumb{font-size:14px;color:var(--soft);display:flex;gap:6px;flex-wrap:wrap}
+.crumb a:hover{color:var(--ink);text-decoration:underline}
+.phead h1{font-size:clamp(26px,3vw,34px);font-weight:700;margin-top:8px}
+.phead p{margin-top:6px}
+.fbar{position:sticky;top:var(--hh,112px);z-index:10;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+.fbar .wrap{display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.fsearch{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:99px;padding:0 12px;min-height:40px;flex:0 0 240px;background:var(--card)}
+.fsearch input{border:0;background:transparent;outline:0;font-size:16px;min-height:38px;width:100%}
+.fbar .sel{min-height:38px;border-radius:99px;font-size:15px;flex:none}
+.vr{width:1px;height:24px;background:var(--line);flex:none}
+.rhead{display:flex;align-items:center;gap:10px;padding-block:16px 12px;flex-wrap:wrap}
+.rhead b{font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:24px 18px;padding-bottom:40px}
+.grid.sm{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.empty{padding:48px 0;color:var(--soft);grid-column:1/-1}
+
+.card{display:flex;flex-direction:column;gap:3px;text-align:left;cursor:pointer;position:relative}
+.card .ph{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3;margin-bottom:8px;background:var(--panel)}
+.grid.sm .card .ph{aspect-ratio:1}
+.ph svg{display:block;width:100%;height:100%}
+.card:hover .ph svg{filter:brightness(.96)}
+.card h3{font:600 15.5px/1.35 Inter,sans-serif;letter-spacing:0}
+.card .pr{font-weight:700;font-size:16px}
+.card .pr small{font-weight:400;color:var(--soft);font-size:14px}
+.heart{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;background:rgb(255 255 255/.92);display:grid;place-items:center;color:#17191a;box-shadow:0 1px 4px rgb(0 0 0/.15)}
+.heart svg.i{width:19px;height:19px}
+.heart[aria-pressed=true] svg.i{fill:var(--hot);stroke:var(--hot)}
+.badge{position:absolute;left:10px;top:10px;background:#fff;color:#17191a;font-size:12.5px;font-weight:700;border-radius:7px;padding:3px 8px;box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.badge.free{background:var(--brand);color:#fff}
+.pcount{position:absolute;right:10px;bottom:10px;background:rgb(0 0 0/.55);color:#fff;font-size:12px;border-radius:6px;padding:1px 7px}
+.vf{display:inline-flex;align-items:center;gap:3px;color:var(--ok);font-size:13px;font-weight:600}
+.vf svg.i{width:15px;height:15px}
+.dots{display:flex;flex-wrap:wrap;gap:0 10px;font-size:14px;color:var(--soft)}
+
+.jl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px;align-items:start;padding-bottom:40px}
+.jlist{display:flex;flex-direction:column;gap:10px}
+.job{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;padding:16px;border:1px solid var(--line);border-radius:14px;text-align:left;background:var(--card);width:100%;cursor:pointer}
+.job:hover{border-color:var(--soft)}
+.job[aria-current=true]{border-color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
+.mono{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-family:Onest;font-weight:800;font-size:19px;color:#fff}
+.job h3{font:600 16.5px/1.3 Inter,sans-serif}
+.job .pay{font-weight:700;margin-top:6px}
+.job .heart{position:static;box-shadow:none;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{font-size:12.5px;font-weight:500;background:var(--panel);border-radius:6px;padding:3px 8px}
+.tag.n{background:var(--brand-t);color:var(--brand);font-weight:600}
+.pane{position:sticky;top:calc(var(--hh,112px) + 76px);border:1px solid var(--line);border-radius:16px;max-height:calc(100vh - var(--hh,112px) - 96px);overflow:auto;background:var(--card)}
+.pane .top{padding:22px;border-bottom:1px solid var(--line)}
+.pane .bd{padding:22px;display:flex;flex-direction:column;gap:18px}
+.pane h2{font-size:24px;margin-top:12px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.fact{background:var(--panel);border-radius:10px;padding:10px 12px}
+.fact span{display:block;font-size:13px;color:var(--soft)}
+.fact b{font-weight:600}
+.note{background:var(--warn);border-radius:10px;padding:12px 14px;font-size:14px}
+.prose h3{font:600 16px Inter,sans-serif;margin-bottom:6px}
+.prose ul{margin:0;padding-left:20px}
+@media(max-width:900px){.jl{grid-template-columns:1fr}.jl .pane{display:none}}
+
+dialog{border:0;padding:0;background:var(--card);color:var(--ink);width:min(720px,100vw);max-width:100vw;max-height:100dvh;border-radius:18px}
+dialog::backdrop{background:rgb(10 14 13/.55)}
+@media(max-width:640px){dialog{border-radius:0;height:100dvh;max-height:100dvh;margin:0}}
+.dtop{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:8px 10px 8px 20px;background:var(--card);border-bottom:1px solid var(--line)}
+.ibtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.ibtn:hover{background:var(--panel)}
+.gal{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:6px;padding:16px 16px 0;height:min(360px,56vw)}
+.gal div{border-radius:12px;overflow:hidden}
+.gal div svg{display:block;width:100%;height:100%}
+.gal div:first-child{grid-row:1/3}
+.dbody{padding:20px 22px 26px;display:flex;flex-direction:column;gap:18px}
+.dbody h2{font-size:26px}
+.dprice{font-family:Onest;font-size:28px;font-weight:800}
+.dprice small{font:400 15px Inter;color:var(--soft)}
+.who-card{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:14px}
+.av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;flex:none}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+form label{display:block;font-size:14px;font-weight:600;margin-top:14px}
+form input{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px;padding:8px 12px;font-size:16px;margin-top:6px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#17191a;color:#fff;padding:12px 18px;border-radius:12px;z-index:60;display:none;max-width:calc(100vw - 32px);font-size:15px}
+
+footer{border-top:1px solid var(--line);background:var(--panel);margin-top:20px}
+.fcols{display:grid;grid-template-columns:1.4fr repeat(4,1fr);gap:28px;padding-block:40px 24px}
+.fcols h3{font:600 14px Inter;margin-bottom:10px}
+.fcols a{display:block;font-size:14px;color:var(--soft);padding:3px 0}
+.fcols a:hover{color:var(--ink)}
+.legal{border-top:1px solid var(--line);padding-block:18px;font-size:13px;color:var(--soft);display:flex;gap:8px 20px;flex-wrap:wrap}
+@media(max-width:800px){.fcols{grid-template-columns:1fr 1fr}.fcols>div:first-child{grid-column:1/-1}}
+@media(prefers-reduced-motion:no-preference){.card .ph svg{transition:filter .15s}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 10.5 12 4l8.5 6.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></symbol>
+ <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.2V4.5a1 1 0 0 1 1-1h7.7l8.3 8.3a1 1 0 0 1 0 1.4l-7.3 7.3a1 1 0 0 1-1.4 0z"/><circle cx="8" cy="8" r="1.4"/></symbol>
+ <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="8" width="17" height="4.5" rx="1"/><path d="M5 12.5V20h14v-7.5M12 8v12M12 8S10.5 4 8 4.2C6 4.4 6.3 7.8 12 8Zm0 0s1.5-4 4-3.8c2 .2 1.7 3.6-4 3.8Z"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M12 3.5 5 6.5v5c0 4.5 3 7.7 7 9 4-1.3 7-4.5 7-9v-5z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+ <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4.5M5 4.5h11l-2 4 2 4H5"/></symbol>
+ <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
+</svg>
+
+<header>
+ <div class="wrap hd">
+  <a class="logo" href="#home" aria-label="Landed home"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--brand)"/><path d="M7 15.5 14 9l7 6.5V21H7z" fill="#fff"/><path d="M12 21v-4h4v4" fill="var(--brand)"/></svg>Landed</a>
+  <div class="loc">
+   <select id="country" class="sel" aria-label="Country"><option value="uk">UK</option><option value="au">Australia</option><option value="us">USA</option></select>
+   <select id="city" class="sel" aria-label="City"></select>
+  </div>
+  <span class="sp"></span>
+  <button class="hlink hide-s" data-act="premium">Premium</button>
+  <a class="hlink" href="#saved" aria-label="Saved"><svg class="i"><use href="#i-heart"/></svg><span class="hide-s">Saved</span><span class="cnt" id="nSaved" hidden></span></a>
+  <button class="btn" data-post="job"><svg class="i"><use href="#i-plus"/></svg>Post</button>
+ </div>
+ <nav class="wrap cats" aria-label="Sections">
+  <a href="#jobs" data-p="jobs"><svg class="i"><use href="#i-brief"/></svg>Part-time jobs</a>
+  <a href="#rentals" data-p="rentals"><svg class="i"><use href="#i-home"/></svg>Rooms</a>
+  <a href="#market" data-p="market"><svg class="i"><use href="#i-tag"/></svg>Buy &amp; sell</a>
+  <a href="#free" data-p="free"><svg class="i"><use href="#i-gift"/></svg>Free stuff</a>
+ </nav>
+</header>
+
+<main id="app"></main>
+
+<footer>
+ <div class="wrap fcols">
+  <div><div class="logo" style="font-size:20px">Landed</div><p class="sm soft" style="margin-top:8px;max-width:22em">Jobs, rooms and second-hand stuff for students and anyone new in town. UK, Australia and the USA.</p></div>
+  <div><h3>Find</h3><a href="#jobs">Part-time jobs</a><a href="#rentals">Rooms to rent</a><a href="#market">Buy &amp; sell</a><a href="#free">Free stuff</a></div>
+  <div><h3>For businesses</h3><a href="#home" data-post="job">Post a job</a><a href="#home" data-post="room">List a room</a><a href="#home">Pricing</a></div>
+  <div><h3>Safety</h3><a href="#home">Avoiding rental scams</a><a href="#home">Meeting a buyer</a><a href="#home">Report a listing</a></div>
+  <div><h3>Company</h3><a href="#home">About</a><a href="#home">Help centre</a><a href="#home">Contact</a></div>
+ </div>
+ <div class="wrap legal"><span>Prototype with sample listings. Names, prices and pay are illustrative.</span><span>Landed lists opportunities. It doesn't place people in jobs or guarantee them.</span></div>
+</footer>
+
+<dialog id="dlg" aria-label="Details"><div id="dlgIn"></div></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const C={
+ uk:{cur:'£',cities:{London:['Stratford','Mile End','Camden','Brixton','Kings Cross'],Manchester:['Fallowfield','Rusholme','Withington','Northern Quarter','Salford'],Leeds:['Headingley','Hyde Park','Woodhouse','City Centre','Burley']},
+  pay:13.2,rent:165,ru:'week',mk:1,visa:'On a student visa you can work up to 20 hours a week in term time.',cap:20,
+  plans:[['Free','£0','forever',['Browse everything','Save listings','Sell and give away']],['Premium','£70','first 3 months, then £25/mo',['Message landlords, employers and sellers','Instant alerts','Verified-only results'],1],['Businesses','Free','during launch',['Post jobs and rooms','Verified badge']]]},
+ au:{cur:'A$',cities:{Sydney:['Kensington','Ultimo','Parramatta','Glebe','Burwood'],Melbourne:['Carlton','Clayton','Footscray','Box Hill','CBD'],Brisbane:['St Lucia','Toowong','South Brisbane','Sunnybank','Kelvin Grove']},
+  pay:28.5,rent:290,ru:'week',mk:1.9,visa:'On a student visa you can work up to 48 hours a fortnight in term time.',cap:24,
+  plans:[['Free','A$0','forever',['Browse everything','Save listings','Sell and give away']],['Premium','A$100','first 3 months, then A$20–25/mo',['Message landlords, employers and sellers','Instant alerts','Verified-only results'],1],['Businesses','Free','during launch',['Post jobs and rooms','Verified badge']]]},
+ us:{cur:'$',cities:{Boston:['Allston','Cambridge','Fenway','Brookline','Back Bay'],'New York':['Morningside Heights','Greenwich Village','Astoria','Long Island City','Brooklyn Heights'],Chicago:['Hyde Park','Lincoln Park','Evanston','Wicker Park','Lakeview']},
+  pay:17,rent:1150,ru:'month',mk:1.25,mi:1,visa:'On an F-1 visa you can usually only work on campus, up to 20 hours a week in term. Off-campus work needs CPT or OPT approval.',cap:20,
+  plans:[['Free','$0','forever',['Browse everything','Save listings','Sell and give away']],['Premium','Price TBC','to be set for the US',['Message landlords, employers and sellers','Instant alerts','Verified-only results'],1],['Businesses','Free','during launch',['Post jobs and rooms','Verified badge']]]}
+};
+const JOBS=[['Barista','Corner Cup Café','Café',16,1,'Weekends'],['Retail assistant','Northside Supermarket','Retail',12,1,'Evenings'],['Delivery rider','QuickBite Delivery','Delivery',20,1.1,'Flexible'],['Library assistant','University Library','Campus',10,1.05,'Weekdays'],['Kitchen porter','Harbour Kitchen','Hospitality',18,1,'Evenings'],['Maths tutor','BrightPath Tutoring','Tutoring',6,1.6,'Weekends'],['Warehouse picker','ParcelHub','Warehouse',24,1.08,'Nights'],['Event steward','Arena Events','Events',8,1.02,'Weekends'],['Hotel receptionist','Sleepwell Hotel','Hospitality',15,1.03,'Weekends'],['Social media assistant','Rise Bakery','Office',8,1.15,'Flexible'],['Shop floor, holiday cover','City Outlet','Retail',22,1,'Weekends']];
+const JC=['#0b6b61','#c2410c','#1d4ed8','#7c3aed','#be123c','#15803d','#a16207','#334155'];
+const ROOMS=[['Double room in a shared house','House share',1,1,1,4,7],['Ensuite in student building','Student hall',1.25,1,1,1,30],['Single room near campus','House share',.85,0,1,3,3],['Studio flat','Studio',1.6,1,1,1,45],['Room in a family home','Homestay',.95,1,1,2,14],['Twin room to share','House share',.7,0,1,2,10],['Short-term room, 3 months','Short let',1.1,1,1,3,2],['Unfurnished one-bed flat','Flat',1.9,0,0,1,60]];
+const ITEMS=[['Road bike, 54cm frame','Bikes',180,'bike','Good'],['Study desk and chair','Furniture',60,'desk','Good'],['Hatchback, 2014, 62k miles','Cars',4200,'car','Fair'],['13-inch laptop','Electronics',350,'laptop','Like new'],['Kitchen starter set','Home',25,'pot','Good'],['Single mattress','Furniture',70,'mattress','Like new'],['Electric scooter','Bikes',220,'bike','Good'],['Winter coat, size M','Clothes',35,'coat','Good'],['Microwave','Home',30,'micro','Good'],['City bike with lock','Bikes',90,'bike','Fair'],['Small car, 2011','Cars',2800,'car','Fair'],['Desk lamp','Home',8,'lamp','Like new'],['Bookshelf','Furniture',40,'shelf','Good'],['Over-ear headphones','Electronics',45,'laptop','Good']];
+const MCAT=['All','Bikes','Cars','Furniture','Electronics','Home','Clothes'];
+const FREE=[['Two-seater sofa','Furniture','sofa',2],['Pots and pans','Kitchen','pot',0],['Duvet and pillows','Bedding','mattress',5],['Desk lamp','Home','lamp',1],['Box of textbooks','Books','shelf',3],['Clothes rail','Home','coat',0],['Office chair','Furniture','desk',4],['Kettle and toaster','Kitchen','micro',1],['Winter jackets','Clothes','coat',6],['Bike, needs a new tyre','Bikes','bike',2]];
+const FCAT=['All','Furniture','Kitchen','Bedding','Home','Books','Clothes','Bikes'];
+const NAMES=['Priya','Tom','Aisha','Lucas','Mei','Arjun','Sophie','Daniel','Fatima','Jack','Ananya','Ollie'];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`;
+const money=(n,c)=>c+Math.round(n).toLocaleString('en-GB');
+const rate=(x,c)=>c.cur+x.rate.toFixed(2);
+const moveTxt=d=>d<=3?'Move in now':d<=14?`From ${d} days`:`From ${Math.round(d/7)} weeks`;
+const agoTxt=i=>i===0?'Today':i===1?'Yesterday':`${i+1} days ago`;
+const whenTxt=d=>d===0?'Collect today':d===1?'Collect tomorrow':`Collect in ${d} days`;
+let uid=0;
+const dist=x=>C[S.country].mi?(x.km*.62).toFixed(1)+' mi':x.km.toFixed(1)+' km';
+const nearTxt=()=>C[S.country].mi?'Under 2 miles':nearTxt();
+
+/* photo-style pictures */
+const RP=[['#ece5da','#dcd3c5','#c49a6c','#4a6f8a'],['#e3e8ea','#cfd7da','#a77b54','#b5523b'],['#efe9e1','#e0d6c8','#8f6a4b','#5d7a52'],['#e9e4ef','#d8d1e0','#b8906a','#2f5d73'],['#f1ece4','#e2d8ca','#9c7451','#c58b2b']];
+function roomPhoto(n,v=0){
+ const [w,s,f,d]=RP[(n+v)%RP.length],id='g'+(uid++),flip=(n+v)%2,winX=flip?40:250,bedX=flip?170:40;
+ return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+ <defs><linearGradient id="${id}a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dff0fb"/><stop offset="1" stop-color="#fbfdff"/></linearGradient>
+ <linearGradient id="${id}b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${f}" stop-opacity=".8"/><stop offset="1" stop-color="${f}"/></linearGradient>
+ <radialGradient id="${id}c" cx=".5" cy=".4" r=".8"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></radialGradient></defs>
+ <rect width="400" height="300" fill="${w}"/><rect width="${flip?60:24}" height="210" x="${flip?340:0}" fill="${s}" opacity=".7"/>
+ <rect y="205" width="400" height="95" fill="url(#${id}b)"/>
+ <g stroke="#000" stroke-opacity=".07">${[220,240,262,286].map(y=>`<line x1="0" y1="${y}" x2="400" y2="${y}"/>`).join('')}</g>
+ <rect y="200" width="400" height="7" fill="#fff" opacity=".6"/>
+ <rect x="${winX}" y="36" width="110" height="122" rx="3" fill="#fff"/><rect x="${winX+6}" y="42" width="98" height="110" fill="url(#${id}a)"/>
+ <rect x="${winX+53}" y="42" width="4" height="110" fill="#fff"/><rect x="${winX+6}" y="94" width="98" height="4" fill="#fff"/>
+ <path d="M${winX+6} 300 L${winX+30} 207 L${winX+120} 207 L${winX+170} 300Z" fill="#fff" opacity=".22"/>
+ <rect x="${bedX+40}" y="62" width="62" height="46" fill="#fff"/><rect x="${bedX+45}" y="67" width="52" height="36" fill="${d}" opacity=".55"/>
+ <ellipse cx="${bedX+95}" cy="272" rx="125" ry="18" fill="#000" opacity=".12"/>
+ <rect x="${bedX}" y="128" width="190" height="72" rx="8" fill="${s}" stroke="#000" stroke-opacity=".08"/>
+ <rect x="${bedX-6}" y="180" width="202" height="62" rx="10" fill="#f7f4ef"/>
+ <path d="M${bedX-6} 200 h202 v40 a10 10 0 0 1 -10 10 h-182 a10 10 0 0 1 -10 -10z" fill="${d}"/>
+ <path d="M${bedX-6} 200 h202 v8 h-202z" fill="#000" opacity=".08"/>
+ <rect x="${bedX+12}" y="164" width="70" height="28" rx="12" fill="#fff"/><rect x="${bedX+100}" y="164" width="70" height="28" rx="12" fill="#fff"/>
+ <g transform="translate(${flip?20:360} 200)"><path d="M-14 0 h28 l-4 34 h-20z" fill="#d9cbb7"/><path d="M0 0 C-20 -20 -24 -44 -8 -60 C-2 -40 0 -20 0 0Z M0 0 C14 -22 26 -40 18 -62 C6 -44 2 -22 0 0Z M0 0 C-4 -30 2 -56 4 -74 C10 -50 6 -26 0 0Z" fill="#4f7a4a"/></g>
+ <rect width="400" height="300" fill="url(#${id}c)"/></svg>`;
+}
+const OBJ={
+ bike:c=>`<g transform="translate(90 120)" fill="none" stroke-linecap="round"><circle cx="50" cy="90" r="46" stroke="#222" stroke-width="9"/><circle cx="170" cy="90" r="46" stroke="#222" stroke-width="9"/><path d="M50 90 L92 30 L150 30 L170 90 M92 30 L112 90 L150 30 M112 90 L50 90" stroke="${c}" stroke-width="8"/><path d="M84 18 h22 M150 30 L156 10 h18" stroke="#222" stroke-width="7"/></g>`,
+ car:c=>`<g transform="translate(40 120)"><path d="M10 100 L22 66 Q32 44 58 40 L110 36 Q140 34 168 50 L210 70 Q232 74 236 88 L238 104 Q238 112 230 112 H18 Q8 112 10 100Z" fill="${c}"/><path d="M60 48 L104 44 L106 70 L46 72Z M116 44 Q140 44 160 56 L176 70 L118 70Z" fill="#cfe2ee"/><path d="M14 92 H236" stroke="#000" stroke-opacity=".15" stroke-width="3"/><circle cx="62" cy="112" r="24" fill="#222"/><circle cx="62" cy="112" r="10" fill="#aaa"/><circle cx="190" cy="112" r="24" fill="#222"/><circle cx="190" cy="112" r="10" fill="#aaa"/></g>`,
+ desk:c=>`<g transform="translate(70 110)"><rect x="0" y="40" width="200" height="14" rx="3" fill="${c}"/><rect x="8" y="54" width="10" height="100" fill="${c}" opacity=".85"/><rect x="182" y="54" width="10" height="100" fill="${c}" opacity=".85"/><rect x="120" y="54" width="62" height="50" fill="${c}" opacity=".7"/><rect x="40" y="10" width="40" height="30" rx="3" fill="#333"/><rect x="200" y="70" width="46" height="10" rx="4" fill="#333"/><rect x="214" y="80" width="6" height="74" fill="#333"/><rect x="206" y="20" width="34" height="54" rx="8" fill="#333"/></g>`,
+ laptop:c=>`<g transform="translate(100 120)"><rect x="20" y="0" width="160" height="104" rx="8" fill="#2b2f33"/><rect x="28" y="8" width="144" height="88" rx="3" fill="${c}" opacity=".6"/><path d="M0 108 H200 L192 122 H8Z" fill="#b9bdc1"/></g>`,
+ pot:c=>`<g transform="translate(70 150)"><rect x="20" y="20" width="120" height="76" rx="14" fill="${c}"/><rect x="0" y="30" width="24" height="10" rx="5" fill="#333"/><rect x="136" y="30" width="24" height="10" rx="5" fill="#333"/><rect x="26" y="8" width="108" height="14" rx="7" fill="${c}" opacity=".8"/><rect x="70" y="0" width="20" height="10" rx="4" fill="#333"/><rect x="170" y="54" width="70" height="40" rx="10" fill="#8a8f94"/><rect x="236" y="68" width="30" height="8" rx="4" fill="#333"/></g>`,
+ mattress:c=>`<g transform="translate(60 170)"><rect x="0" y="20" width="280" height="56" rx="14" fill="#f4f1ec"/><rect x="0" y="40" width="280" height="10" fill="${c}" opacity=".35"/><rect x="30" y="0" width="90" height="34" rx="14" fill="#fff" stroke="#000" stroke-opacity=".06"/></g>`,
+ coat:c=>`<g transform="translate(140 70)"><path d="M60 0 v14 M60 14 L10 40 M60 14 L110 40" stroke="#666" stroke-width="4" fill="none"/><path d="M30 38 L60 52 L90 38 L120 70 L108 92 L100 84 L100 190 L20 190 L20 84 L12 92 L0 70Z" fill="${c}"/><path d="M60 52 V190" stroke="#000" stroke-opacity=".2" stroke-width="3"/><circle cx="68" cy="90" r="3" fill="#222"/><circle cx="68" cy="120" r="3" fill="#222"/></g>`,
+ lamp:c=>`<g transform="translate(150 70)"><path d="M20 0 H80 L100 54 H0Z" fill="${c}"/><rect x="46" y="54" width="8" height="120" fill="#333"/><rect x="16" y="174" width="68" height="12" rx="6" fill="#333"/></g>`,
+ micro:c=>`<g transform="translate(85 120)"><rect x="0" y="0" width="230" height="130" rx="12" fill="${c}"/><rect x="16" y="16" width="150" height="98" rx="6" fill="#1f2326"/><rect x="180" y="20" width="34" height="14" rx="3" fill="#ddd"/><circle cx="197" cy="70" r="10" fill="#ddd"/></g>`,
+ shelf:c=>`<g transform="translate(120 50)"><rect width="160" height="210" fill="${c}"/>${[16,82,148].map(y=>`<rect x="10" y="${y}" width="140" height="56" fill="#000" opacity=".12"/>${[0,1,2,3,4].map(k=>`<rect x="${16+k*22}" y="${y+10}" width="16" height="46" fill="${['#b5523b','#2f5d73','#e3c46b','#5d7a52','#6b4f7a'][(k+y)%5]}"/>`).join('')}`).join('')}</g>`,
+ sofa:c=>`<g transform="translate(50 120)"><rect x="20" y="0" width="260" height="80" rx="18" fill="${c}"/><rect x="0" y="50" width="300" height="70" rx="16" fill="${c}"/><rect x="40" y="56" width="110" height="36" rx="10" fill="#fff" opacity=".18"/><rect x="152" y="56" width="110" height="36" rx="10" fill="#fff" opacity=".18"/><rect x="20" y="120" width="10" height="20" fill="#333"/><rect x="270" y="120" width="10" height="20" fill="#333"/></g>`
+};
+const OC=['#b5523b','#2f5d73','#5d7a52','#c58b2b','#6b4f7a','#3d4a57'];
+const BG=[['#efebe5','#e0d9cf'],['#e9edef','#d6dde0'],['#f1ede6','#e5ddd1'],['#ebe8f0','#dcd8e4']];
+function itemPhoto(k,n,v=0){
+ const id='g'+(uid++),[a,b]=BG[(n+v)%BG.length],c=OC[n%OC.length],out=k==='car';
+ const z=v===1?'translate(200 160) scale(1.35) translate(-200 -160)':v===2?'translate(200 160) scale(.8) translate(-200 -160)':'';
+ return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${out?'#cfe3f1':a}"/><stop offset="1" stop-color="${out?'#eef5fa':b}"/></linearGradient></defs>
+ <rect width="400" height="300" fill="url(#${id})"/>${out?'<rect x="20" y="110" width="80" height="90" fill="#c9cfd4"/><rect x="300" y="90" width="90" height="110" fill="#bfc6cc"/><rect y="200" width="400" height="100" fill="#7d8287"/><rect y="196" width="400" height="8" fill="#b8bcc0"/>':'<rect y="240" width="400" height="60" fill="#000" opacity=".05"/>'}
+ <g transform="${z}"><ellipse cx="200" cy="${out?252:262}" rx="150" ry="14" fill="#000" opacity=".16"/>${OBJ[k](c)}</g></svg>`;
+}
+
+/* state */
+let saved=[],claims=[];
+try{saved=JSON.parse(localStorage.getItem('landed-saved')||'[]');claims=JSON.parse(localStorage.getItem('landed-claims')||'[]')}catch(e){}
+const S=Object.assign({country:'uk',city:'',who:'student',page:'home',hs:'rentals',sel:'',
+ j:{q:'',cat:'All',hrs:'any',visa:false,wkd:false,near:false,ver:false,sort:'new'},
+ r:{q:'',max:'any',type:'All',bills:false,video:false,furn:false,ver:false,sort:'low'},
+ m:{q:'',cat:'All',leaving:false,near:false,ver:false,sort:'new'},
+ f:{q:'',cat:'All',today:false,near:false,mine:false,sort:'new'}},window.claude?.hot?.data||{});
+if(!C[S.country]){S.country='uk';S.city=''}
+if(typeof S.j.hrs==='number')S.j.hrs='any';if(typeof S.r.max==='number')S.r.max='any';
+window.claude?.hot?.snapshot?.(()=>S);
+const store=()=>{try{localStorage.setItem('landed-saved',JSON.stringify(saved));localStorage.setItem('landed-claims',JSON.stringify(claims))}catch(e){}};
+
+function data(){
+ const c=C[S.country],cities=Object.keys(c.cities),city=c.cities[S.city]?S.city:cities[0],ar=c.cities[city],k=`${S.country}-${city}`;
+ return {c,city,cities,
+  jobs:JOBS.map((j,i)=>({id:`${k}-j${i}`,kind:'job',t:j[0],by:j[1],cat:j[2],hrs:Math.min(j[3],c.cap+4),rate:c.pay*j[4],shift:j[5],area:ar[i%5],km:((i*7)%9+1)*.6,v:i%3!==2,ago:i%5,col:JC[i%JC.length]})),
+  rooms:ROOMS.map((r,i)=>({id:`${k}-r${i}`,kind:'room',t:r[0],cat:r[1],rent:c.rent*r[2],bills:!!r[3],furn:!!r[4],beds:r[5],move:r[6],area:ar[(i+2)%5],km:((i*5)%7+1)*.7,v:i!==2,video:i%2===0,n:i,ago:i%4,host:NAMES[(i+3)%12]})),
+  items:ITEMS.map((m,i)=>({id:`${k}-m${i}`,kind:'item',t:m[0],cat:m[1],price:m[2]*c.mk,ph:m[3],cond:m[4],area:ar[(i+1)%5],km:((i*3)%8+1)*.5,v:i%4!==3,leaving:i%3===0,ago:i%6,n:i,host:NAMES[i%12]})),
+  free:FREE.map((f,i)=>({id:`${k}-f${i}`,kind:'free',t:f[0],cat:f[1],ph:f[2],when:f[3],want:(i*5)%7,area:ar[(i+3)%5],km:((i*4)%9+1)*.5,v:i%3!==1,ago:i%5,n:i+3,host:NAMES[(i+6)%12]}))};
+}
+const has=(x,q)=>!q||[x.t,x.by,x.cat,x.area].join(' ').toLowerCase().includes(q.trim().toLowerCase());
+const isS=id=>saved.includes(id);
+const heart=x=>`<button class="heart" data-save="${x.id}" aria-pressed="${isS(x.id)}" aria-label="Save ${esc(x.t)}">${ic('heart')}</button>`;
+const ver=x=>x.v?`<span class="vf">${ic('check')}Verified</span>`:'';
+const mono=(x,sz=48)=>`<div class="mono" style="background:${x.col};width:${sz}px;height:${sz}px">${esc(x.by[0])}</div>`;
+
+/* cards */
+const roomCard=(x,c)=>`<article class="card" data-open="${x.id}" tabindex="0">
+ <div class="ph">${roomPhoto(x.n)}${heart(x)}${x.ago===0?'<span class="badge">New</span>':''}<span class="pcount">${5+x.n%4} photos</span></div>
+ <h3>${esc(x.t)}</h3><div class="dots"><span>${esc(x.area)}</span><span>${dist(x)} to campus</span></div>
+ <div class="dots"><span>${x.bills?'Bills included':'Bills extra'}</span><span>${moveTxt(x.move)}</span></div>
+ <div style="display:flex;align-items:center;gap:8px;margin-top:2px"><span class="pr">${money(x.rent,c.cur)} <small>/ ${c.ru}</small></span><span class="sp"></span>${ver(x)}</div></article>`;
+const itemCard=(x,c)=>`<article class="card" data-open="${x.id}" tabindex="0">
+ <div class="ph">${itemPhoto(x.ph,x.n)}${heart(x)}${x.leaving?'<span class="badge">Leaving sale</span>':''}</div>
+ <span class="pr">${money(x.price,c.cur)}</span><h3>${esc(x.t)}</h3><div class="dots"><span>${esc(x.area)}</span><span>${esc(x.cond)}</span></div></article>`;
+const freeCard=x=>{const m=claims.includes(x.id),n=x.want+(m?1:0);return `<article class="card" data-open="${x.id}" tabindex="0">
+ <div class="ph">${itemPhoto(x.ph,x.n)}${heart(x)}<span class="badge free">Free</span></div>
+ <h3>${esc(x.t)}</h3><div class="dots"><span>${esc(x.area)}</span><span>${whenTxt(x.when)}</span></div>
+ <div class="xs" style="color:var(--brand);font-weight:600">${m?'You asked for this':n?`${n} ${n>1?'people have':'person has'} asked`:'No requests yet'}</div></article>`};
+const jobRow=(x,c,cur)=>`<div class="job" role="button" tabindex="0" data-open="${x.id}" aria-current="${cur}">
+ ${mono(x)}<div><h3>${esc(x.t)}</h3><div class="sm soft">${esc(x.by)} · ${esc(x.area)}</div><div class="pay">${rate(x,c)} an hour</div>
+  <div class="tags"><span class="tag">${x.hrs} hrs/week</span><span class="tag">${esc(x.shift)}</span>${x.hrs<=c.cap?'<span class="tag n">Fits visa hours</span>':''}</div>
+  <div class="xs soft" style="margin-top:8px">${agoTxt(x.ago)}${x.v?' · Verified employer':''}</div></div>
+ <div>${heart(x)}</div></div>`;
+const jobPane=(x,c)=>`<div class="top">${mono(x)}<h2>${esc(x.t)}</h2>
+ <p class="soft" style="margin-top:4px">${esc(x.by)} · ${esc(x.area)}, ${dist(x)} from campus</p>
+ <div class="acts" style="margin-top:16px"><button class="btn" data-contact="Applying">Apply now</button><button class="btn o" data-save="${x.id}">${isS(x.id)?'Saved':'Save'}</button></div></div>
+ <div class="bd"><div class="facts"><div class="fact"><span>Pay</span><b>${rate(x,c)}/hr</b></div><div class="fact"><span>Hours</span><b>${x.hrs} a week</b></div><div class="fact"><span>Shifts</span><b>${esc(x.shift)}</b></div><div class="fact"><span>Posted</span><b>${agoTxt(x.ago)}</b></div></div>
+ ${x.hrs>c.cap?`<div class="note">This job is ${x.hrs} hours a week. ${esc(c.visa)} Ask about fewer hours in term time.</div>`:`<div class="note" style="background:var(--brand-t)">${esc(c.visa)} This job fits.</div>`}
+ <div class="prose"><h3>About the role</h3><p>${esc(x.by)} is looking for a reliable ${esc(x.t.toLowerCase())} to join the team in ${esc(x.area)}. Shifts are mostly ${esc(x.shift.toLowerCase())}, and the rota is set two weeks ahead so you can plan around classes. Training is given on your first shift.</p></div>
+ <div class="prose"><h3>You'll need</h3><ul><li>The right to work (a student visa is fine)</li><li>Good spoken English</li><li>${x.cat==='Delivery'?'Your own bike or scooter':x.cat==='Tutoring'?'Strong grades in the subject':'A friendly, reliable attitude'}</li></ul></div>
+ <div class="who-card">${mono(x,44)}<div><b>${esc(x.by)}</b><div class="sm soft">${x.v?'Verified business':'Not yet verified'} · ${esc(x.area)}</div></div></div>
+ <button class="sm soft" data-act="report" style="display:flex;gap:6px;align-items:center">${ic('flag')}Report this job</button></div>`;
+
+/* pages */
+const SEC={jobs:['Part-time jobs','brief'],rentals:['Rooms','home'],market:['Buy & sell','tag'],free:['Free stuff','gift']};
+const KSEC={job:'jobs',room:'rentals',item:'market',free:'free'};
+function home(d){
+ const tips={student:d.c.visa,arriving:'Still abroad? Filter rooms for video viewings, and turn on job alerts for the week you land.',graduate:'Finished your course? Your hours limit has likely ended, so look for longer shifts and studio flats.',whv:'Try short-let rooms and casual weekend work. Cheap bikes go fast in buy & sell.'};
+ const feed=[[d.rooms[1],roomPhoto(1),money(d.rooms[1].rent,d.c.cur)+'/'+d.c.ru],[d.jobs[0],null,rate(d.jobs[0],d.c)+'/hr'],[d.free[1],itemPhoto(d.free[1].ph,d.free[1].n),'Free'],[d.items[0],itemPhoto('bike',0),money(d.items[0].price,d.c.cur)],[d.rooms[2],roomPhoto(2),money(d.rooms[2].rent,d.c.cur)+'/'+d.c.ru]];
+ const rail=(t,h,arr,fn)=>`<section class="wrap sec" style="padding-bottom:0"><div class="sech"><h2>${t}</h2><a href="#${h}">See all ${arr.length}</a></div><div class="rail">${arr.slice(0,4).map(fn).join('')}</div></section>`;
+ return `<section class="hero"><div class="wrap"><div>
+  <h1>New in ${esc(d.city)}? Get a job, a room and your stuff sorted.</h1>
+  <p class="lede">Part-time work near campus, checked rooms, and second-hand or free things from people nearby.</p>
+  <div class="sbox"><div class="seg" role="group" aria-label="Search in">${Object.entries(SEC).map(([k,[t,i]])=>`<button data-hs="${k}" aria-pressed="${S.hs===k}">${ic(i)}${t}</button>`).join('')}</div>
+   <form class="sform" id="heroSearch">${ic('search')}<input id="hq" type="search" placeholder="${{jobs:'Barista, retail, tutoring…',rentals:'Area, studio, ensuite…',market:'Bike, desk, laptop…',free:'Sofa, pans, bedding…'}[S.hs]}" aria-label="Search"><button class="btn" type="submit">Search</button></form></div>
+  <div class="who"><span>I'm</span>${[['student','a student here'],['arriving','arriving soon'],['graduate','a graduate'],['whv','on a working holiday']].map(([k,t])=>`<button class="chip" data-who="${k}" aria-pressed="${S.who===k}">${t}</button>`).join('')}</div>
+  <p class="tipline">${esc(tips[S.who])}</p></div>
+  <div class="feed"><h2><span class="live"></span>Just listed in ${esc(d.city)}</h2>${feed.map(([x,ph,p])=>`<button class="frow" data-open="${x.id}"><div class="ph">${ph||mono(x,56).replace('width:56px','width:72px')}</div><div><b>${esc(x.t)}</b><span class="sm soft">${SEC[KSEC[x.kind]][0]} · ${esc(x.area)}</span></div><span class="pr">${esc(p)}</span></button>`).join('')}</div>
+ </div></section>
+ ${rail(`Rooms in ${esc(d.city)}`,'rentals',d.rooms,x=>roomCard(x,d.c))}
+ ${rail('Part-time jobs','jobs',d.jobs,x=>`<div class="job" role="button" tabindex="0" data-open="${x.id}" style="grid-template-columns:44px minmax(0,1fr)">${mono(x,44)}<div><h3>${esc(x.t)}</h3><div class="sm soft">${esc(x.by)}</div><div class="pay">${rate(x,d.c)}/hr</div><div class="xs soft">${x.hrs} hrs · ${esc(x.shift)}</div></div></div>`)}
+ ${rail('Free to collect','free',d.free,freeCard)}
+ ${rail('Buy &amp; sell','market',d.items,x=>itemCard(x,d.c))}
+ <section class="trust sec" style="margin-top:clamp(28px,4vw,48px)"><div class="wrap"><h2 style="font-size:clamp(22px,2.4vw,28px);margin-bottom:24px">Built to keep newcomers safe</h2><div class="tgrid">
+  <div>${ic('check')}<h3>Checked before it goes live</h3><p class="soft">Landlords and employers confirm who they are. Look for the verified badge.</p></div>
+  <div>${ic('lock')}<h3>No money before a viewing</h3><p class="soft">We never ask you to pay a deposit for a room you haven't seen, in person or on video.</p></div>
+  <div>${ic('flag')}<h3>Report in one tap</h3><p class="soft">Every listing has a report button. Suspicious listings come down while we check.</p></div></div></div></section>
+ <section class="prem sec"><div class="wrap"><div><h2>Move faster with Premium</h2><p>Browsing is always free. Premium lets you message landlords and employers and get alerts the minute something new appears.</p></div>
+  <div class="plans">${d.c.plans.map(([n,p,s,f,on])=>`<div class="plan ${on?'on':''}"><h3>${esc(n)}</h3><div class="p">${esc(p)}</div><div class="sm" style="opacity:.8">${esc(s)}</div><ul>${f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div></div></section>
+ <section class="wrap sec"><div class="biz"><div><h2>Hiring students or renting a room?</h2><p class="soft" style="margin-top:8px">Reach students and newcomers in ${esc(d.city)}. Posting is free while we launch.</p></div><div class="acts"><button class="btn" data-post="job">Post a job</button><button class="btn o" data-post="room">List a room</button></div></div></section>`;
+}
+
+const opt=(v,cur,t=v)=>`<option value="${esc(v)}" ${String(v)===String(cur)?'selected':''}>${esc(t)}</option>`;
+const fsearch=(k,ph)=>`<label class="fsearch">${ic('search')}<input id="fq" data-k="${k}" type="search" placeholder="${ph}" value="${esc(S[k].q)}" aria-label="Search"></label>`;
+const tog=(k,f,t)=>`<button class="chip" data-tog="${k}.${f}" aria-pressed="${S[k][f]}">${t}</button>`;
+const sel=(k,f,label,opts)=>`<select class="sel" data-set="${k}.${f}" aria-label="${label}">${opts}</select>`;
+const catChips=(k,list)=>list.map(c=>`<button class="chip" data-cat="${k}.${c}" aria-pressed="${S[k].cat===c}">${c}</button>`).join('');
+function shell(p,d,h1,sub,filters){
+ return `<div class="wrap phead"><div class="crumb"><a href="#home">Home</a><span>/</span><span>${esc(d.city)}</span><span>/</span><span>${SEC[p][0]}</span></div><h1>${h1}</h1><p class="soft">${sub}</p></div>
+ <div class="fbar"><div class="wrap">${filters}</div></div><div class="wrap" id="res"></div>`;
+}
+const PAGE={
+ jobs:d=>shell('jobs',d,`Part-time jobs in ${esc(d.city)}`,esc(d.c.visa),
+  fsearch('j','Job title or employer')+'<span class="vr"></span>'+
+  sel('j','cat','Type of work',['All',...new Set(JOBS.map(j=>j[2]))].map(c=>opt(c,S.j.cat,c==='All'?'All types':c)).join(''))+
+  sel('j','hrs','Hours',[['any','Any hours'],['10','Up to 10 hrs'],['16','Up to 16 hrs'],['20','Up to 20 hrs']].map(([v,t])=>opt(v,S.j.hrs,t)).join(''))+
+  tog('j','visa','Fits visa hours')+tog('j','wkd','Weekends')+tog('j','near',nearTxt())+tog('j','ver','Verified')),
+ rentals:d=>shell('rentals',d,`Rooms to rent in ${esc(d.city)}`,'House shares, halls, studios and homestays. Never pay before you view.',
+  fsearch('r','Area or room type')+'<span class="vr"></span>'+
+  sel('r','max','Max rent',[['any','Any price'],...[.8,1,1.3,1.8].map(m=>[String(Math.round(d.c.rent*m)),'Up to '+money(d.c.rent*m,d.c.cur)])].map(([v,t])=>opt(v,S.r.max,t)).join(''))+
+  sel('r','type','Room type',['All',...new Set(ROOMS.map(r=>r[1]))].map(c=>opt(c,S.r.type,c==='All'?'All types':c)).join(''))+
+  tog('r','bills','Bills included')+tog('r','video','Video viewing')+tog('r','furn','Furnished')+tog('r','ver','Verified')),
+ market:d=>shell('market',d,`Buy &amp; sell in ${esc(d.city)}`,'Second-hand bikes, cars, furniture and more from people nearby.',
+  fsearch('m','Bike, desk, car…')+'<span class="vr"></span>'+catChips('m',MCAT)+'<span class="vr"></span>'+tog('m','leaving','Leaving sale')+tog('m','near',nearTxt())+tog('m','ver','Verified')),
+ free:d=>shell('free',d,`Free stuff in ${esc(d.city)}`,'Ask for something, the giver picks someone, you collect. Never pay for a free item.',
+  fsearch('f','Sofa, pans, bedding…')+'<span class="vr"></span>'+catChips('f',FCAT)+'<span class="vr"></span>'+tog('f','today','Collect today')+tog('f','near',nearTxt())+tog('f','mine','My requests'))
+};
+const sortSel=(k,o)=>`<select class="sel" data-set="${k}.sort" aria-label="Sort">${o.map(([v,t])=>opt(v,S[k].sort,t)).join('')}</select>`;
+const rhead=(n,word,extra,sort)=>`<div class="rhead"><span><b>${n}</b> ${word}</span><span class="sp"></span>${extra}${sort}</div>`;
+const RES={
+ jobs:d=>{const f=S.j;let L=d.jobs.filter(x=>has(x,f.q)&&(f.cat==='All'||x.cat===f.cat)&&(f.hrs==='any'||x.hrs<=+f.hrs)&&(!f.visa||x.hrs<=d.c.cap)&&(!f.wkd||x.shift==='Weekends')&&(!f.near||x.km<3)&&(!f.ver||x.v));
+  L.sort(f.sort==='pay'?(a,b)=>b.rate-a.rate:f.sort==='near'?(a,b)=>a.km-b.km:(a,b)=>a.ago-b.ago);
+  const cur=L.find(x=>x.id===S.sel)||L[0];
+  return [L,rhead(L.length,'jobs',`<button class="btn o" data-act="alert">${ic('bell')}Job alerts</button>`,sortSel('j',[['new','Newest'],['pay','Highest pay'],['near','Nearest']]))+
+   (L.length?`<div class="jl"><div class="jlist">${L.map(x=>jobRow(x,d.c,x===cur)).join('')}</div><aside class="pane" id="pane">${jobPane(cur,d.c)}</aside></div>`:'<p class="empty">No jobs match these filters. Try removing one.</p>')]},
+ rentals:d=>{const f=S.r;let L=d.rooms.filter(x=>has(x,f.q)&&(f.max==='any'||x.rent<=+f.max)&&(f.type==='All'||x.cat===f.type)&&(!f.bills||x.bills)&&(!f.video||x.video)&&(!f.furn||x.furn)&&(!f.ver||x.v));
+  L.sort(f.sort==='near'?(a,b)=>a.km-b.km:f.sort==='soon'?(a,b)=>a.move-b.move:(a,b)=>a.rent-b.rent);
+  return [L,rhead(L.length,'rooms',`<button class="btn o" data-act="alert">${ic('bell')}Room alerts</button>`,sortSel('r',[['low','Lowest rent'],['near','Nearest campus'],['soon','Move in soonest']]))+`<div class="grid">${L.length?L.map(x=>roomCard(x,d.c)).join(''):'<p class="empty">No rooms match. Try a higher budget or fewer filters.</p>'}</div>`]},
+ market:d=>{const f=S.m;let L=d.items.filter(x=>has(x,f.q)&&(f.cat==='All'||x.cat===f.cat)&&(!f.leaving||x.leaving)&&(!f.near||x.km<3)&&(!f.ver||x.v));
+  L.sort(f.sort==='low'?(a,b)=>a.price-b.price:f.sort==='high'?(a,b)=>b.price-a.price:(a,b)=>a.ago-b.ago);
+  return [L,rhead(L.length,'items',`<button class="btn o" data-post="item">${ic('plus')}Sell something</button>`,sortSel('m',[['new','Newest'],['low','Price: low to high'],['high','Price: high to low']]))+`<div class="grid sm">${L.length?L.map(x=>itemCard(x,d.c)).join(''):'<p class="empty">Nothing in this category yet.</p>'}</div>`]},
+ free:d=>{const f=S.f;let L=d.free.filter(x=>has(x,f.q)&&(f.cat==='All'||x.cat===f.cat)&&(!f.today||x.when===0)&&(!f.near||x.km<3)&&(!f.mine||claims.includes(x.id)));
+  L.sort(f.sort==='soon'?(a,b)=>a.when-b.when:f.sort==='near'?(a,b)=>a.km-b.km:(a,b)=>a.ago-b.ago);
+  return [L,rhead(L.length,'free items',`<button class="btn o" data-post="free">${ic('plus')}Give something away</button>`,sortSel('f',[['new','Newest'],['soon','Collect soonest'],['near','Nearest']]))+`<div class="grid sm">${L.length?L.map(freeCard).join(''):`<p class="empty">${f.mine?"You haven't asked for anything yet.":'Nothing free here right now. New things appear every day.'}</p>`}</div>`]}
+};
+function savedPage(d){
+ const g=[['Part-time jobs',d.jobs,x=>`<div class="job" role="button" tabindex="0" data-open="${x.id}">${mono(x)}<div><h3>${esc(x.t)}</h3><div class="sm soft">${esc(x.by)} · ${rate(x,d.c)}/hr</div></div><div>${heart(x)}</div></div>`,'jlist'],['Rooms',d.rooms,x=>roomCard(x,d.c),'grid'],['Buy & sell',d.items,x=>itemCard(x,d.c),'grid sm'],['Free stuff',d.free,freeCard,'grid sm']]
+  .map(([t,a,fn,cl])=>[t,a.filter(x=>isS(x.id)),fn,cl]).filter(x=>x[1].length);
+ LIST=g.flatMap(x=>x[1]);
+ return `<div class="wrap phead"><h1>Saved</h1><p class="soft">Listings you've saved in ${esc(d.city)}, by section.</p></div><div class="wrap" style="padding-bottom:40px">${g.length?g.map(([t,a,fn,cl])=>`<section style="margin-top:28px"><h2 style="font-size:22px;margin-bottom:14px">${esc(t)} <span class="soft" style="font-weight:500">${a.length}</span></h2><div class="${cl}" style="padding-bottom:0">${a.map(fn).join('')}</div></section>`).join(''):'<p class="empty">Nothing saved yet. Tap the heart on any job, room or item.</p>'}</div>`;
+}
+
+let D,LIST=[];
+const setHH=()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');
+function renderRes(){if(!RES[S.page])return;const [L,h]=RES[S.page](D);LIST=L;$('res').innerHTML=h}
+function savedCount(){const n=[...D.jobs,...D.rooms,...D.items,...D.free].filter(x=>isS(x.id)).length;$('nSaved').textContent=n;$('nSaved').hidden=!n}
+function render(){
+ D=data();
+ $('country').value=S.country;
+ $('city').innerHTML=D.cities.map(c=>opt(c,D.city)).join('');
+ document.querySelectorAll('[data-p]').forEach(a=>a.dataset.p===S.page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ savedCount();
+ if(S.page==='home'){LIST=[];$('app').innerHTML=home(D)}else if(S.page==='saved')$('app').innerHTML=savedPage(D);else{$('app').innerHTML=PAGE[S.page](D);renderRes()}
+ setHH();
+}
+
+/* dialogs */
+const dlg=$('dlg');
+function toast(t){const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',2800)}
+function open(h,label){$('dlgIn').innerHTML=`<div class="dtop"><b>${label}</b><span class="sp"></span><button class="ibtn" data-close aria-label="Close">${ic('x')}</button></div>`+h;if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function premium(reason){
+ const [,p,s,f]=D.c.plans[1];
+ open(`<div class="dbody"><h2>Unlock Premium</h2><p>${esc(reason)}</p><div class="dprice">${esc(p)} <small>${esc(s)}</small></div><ul style="margin:0;padding-left:20px">${f.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><div class="acts"><button class="btn" data-act="pay">Start Premium</button><button class="btn o" data-close>Keep browsing free</button></div><p class="xs soft">Prototype: no payment is taken.</p></div>`,'Premium');
+}
+const hostCard=(x,role)=>`<div class="who-card"><div class="av" style="background:${JC[x.host.length%JC.length]}">${x.host[0]}</div><div><b>${esc(x.host)}</b><div class="sm soft">${role} · ${x.v?'ID verified':'Not yet verified'}</div></div></div>`;
+const saveBtn=x=>`<button class="btn o" data-save="${x.id}">${isS(x.id)?'Saved':'Save'}</button>`;
+function detail(id){
+ const x=[...D.jobs,...D.rooms,...D.items,...D.free].find(i=>i.id===id);if(!x)return;const c=D.c;
+ if(x.kind==='job'){
+  if(S.page==='jobs'&&$('pane')&&matchMedia('(min-width:901px)').matches){S.sel=id;document.querySelectorAll('.jlist .job').forEach(e=>e.setAttribute('aria-current',e.dataset.open===id));$('pane').innerHTML=jobPane(x,c);$('pane').scrollTop=0;return}
+  open(`<div class="pane" style="position:static;border:0;max-height:none;border-radius:0">${jobPane(x,c)}</div>`,'Part-time job');return}
+ const ph=x.kind==='room'?v=>roomPhoto(x.n,v):v=>itemPhoto(x.ph,x.n,v);
+ const top=(sub)=>`<div><h2>${esc(x.t)}</h2><p class="soft" style="margin-top:6px">${sub}</p></div>`;
+ const fact=(a,b)=>`<div class="fact"><span>${a}</span><b>${esc(b)}</b></div>`;
+ let h;
+ if(x.kind==='room')h=top(`${esc(x.area)}, ${esc(D.city)} · ${dist(x)} to campus`)+
+  `<div class="dprice">${money(x.rent,c.cur)} <small>per ${c.ru}${x.bills?', bills included':', plus bills'}</small></div>
+  <div class="facts">${fact('Type',x.cat)}${fact('Move in',moveTxt(x.move))}${fact('Sharing with',x.beds>2?`${x.beds-1} others`:x.beds===2?'1 other':'No one')}${fact('Furnished',x.furn?'Yes':'No')}</div>
+  <div class="prose"><h3>About this room</h3><p>A ${x.furn?'furnished':'unfurnished'} ${esc(x.t.toLowerCase())} in ${esc(x.area)}, about ${Math.max(5,Math.round(x.km*6))} minutes from campus by bus. ${x.beds>1?`You'd share the kitchen and bathroom with ${x.beds-1} other ${x.beds>2?'people':'person'}, mostly students.`:'Everything is private.'} ${x.video?'Live video viewings are available if you are still abroad.':'Viewings are in person.'}</p></div>
+  ${hostCard(x,'Landlord')}
+  <div class="acts"><button class="btn" data-contact="Messaging a landlord">Message landlord</button>${x.video?'<button class="btn o" data-contact="Booking a video viewing">Book video viewing</button>':''}${saveBtn(x)}</div>
+  <div class="note">Never pay a deposit before you've seen the room. Use a protected deposit scheme, not a bank transfer to a stranger.</div>`;
+ if(x.kind==='item')h=top(`${esc(x.area)} · ${dist(x)} away · Listed ${agoTxt(x.ago).toLowerCase()}`)+
+  `<div class="dprice">${money(x.price,c.cur)}</div>
+  <div class="facts">${fact('Condition',x.cond)}${fact('Category',x.cat)}${fact('Collection',x.area)}</div>
+  <div class="prose"><h3>Description</h3><p>${x.leaving?`Leaving ${esc(D.city)} at the end of the month, so this needs to go. `:''}${esc(x.cond)} condition, used for about a year. Collection from ${esc(x.area)}, happy to meet nearby.</p></div>
+  ${hostCard(x,x.leaving?'Leaving soon':'Seller')}
+  <div class="acts"><button class="btn" data-contact="Messaging a seller">Message seller</button><button class="btn o" data-contact="Making an offer">Make an offer</button>${saveBtn(x)}</div>
+  <div class="note">${x.cat==='Cars'?'Check the logbook and service history, and never send a deposit before seeing the car.':'Meet somewhere public and check the item before you pay.'}</div>`;
+ if(x.kind==='free'){const m=claims.includes(x.id);h=top(`${esc(x.area)} · ${dist(x)} away`)+
+  `<div class="dprice" style="color:var(--brand)">Free <small>${whenTxt(x.when).toLowerCase()}</small></div>
+  <div class="facts">${fact('Category',x.cat)}${fact('Requests',String(x.want+(m?1:0)))}${fact('Collect',whenTxt(x.when).replace('Collect ',''))}</div>
+  ${hostCard(x,'Giving away')}
+  <p class="sm soft">The giver chooses who gets it, then you arrange collection in chat. You can have 3 open requests at a time.</p>
+  <div class="acts"><button class="btn" data-claim="${x.id}">${m?'Cancel my request':'I want this'}</button>${saveBtn(x)}</div>
+  <div class="note">A free item is always free. If anyone asks you for money or a delivery fee, report them.</div>`}
+ open(`<div class="gal"><div>${ph(0)}</div><div>${ph(1)}</div><div>${ph(2)}</div></div><div class="dbody">${h}<button class="sm soft" data-act="report" style="display:flex;gap:6px;align-items:center;align-self:start">${ic('flag')}Report this listing</button></div>`,{room:'Room',item:'For sale',free:'Free to collect'}[x.kind]);
+}
+function postForm(kind){
+ const L={job:['Post a part-time job','Job title','Pay per hour ('+D.c.cur+')','Hours per week'],room:['List a room','Room title','Rent per '+D.c.ru+' ('+D.c.cur+')','Available from'],item:['Sell something','What are you selling?','Price ('+D.c.cur+')','Condition'],free:['Give something away','What are you giving away?','Category','Collect by']}[kind];
+ open(`<form class="dbody" id="postF"><h2>${L[0]}</h2><p class="sm soft">${kind==='job'||kind==='room'?'Free for businesses and landlords during launch. We check every listing before it goes live.':'Free for everyone.'}</p>
+  <div><label for="pT">${L[1]}</label><input id="pT" required><label for="pP">${L[2]}</label><input id="pP"><label for="pX">${L[3]}</label><input id="pX"><label for="pA">Area</label><input id="pA" placeholder="${esc(D.c.cities[D.city][0])}"></div>
+  <div class="acts"><button class="btn" type="submit">Continue</button><button class="btn o" type="button" data-close>Cancel</button></div></form>`,'New listing');
+}
+
+/* events */
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,[data-open],a[data-post]');if(!t)return;const ds=t.dataset;
+ if(ds.save){e.stopPropagation();const id=ds.save;saved=isS(id)?saved.filter(i=>i!==id):[...saved,id];store();toast(isS(id)?'Saved':'Removed from saved');
+  document.querySelectorAll(`[data-save="${id}"]`).forEach(b=>b.classList.contains('heart')?b.setAttribute('aria-pressed',isS(id)):b.textContent=isS(id)?'Saved':'Save');
+  savedCount();if(S.page==='saved'&&!dlg.open)render();return}
+ if(ds.post){e.preventDefault();postForm(ds.post);return}
+ if(ds.hs){S.hs=ds.hs;render();return}
+ if(ds.who){S.who=ds.who;render();return}
+ if(ds.tog){const [k,f]=ds.tog.split('.');S[k][f]=!S[k][f];t.setAttribute('aria-pressed',S[k][f]);renderRes();return}
+ if(ds.cat){const [k,c]=ds.cat.split('.');S[k].cat=c;document.querySelectorAll(`[data-cat^="${k}."]`).forEach(b=>b.setAttribute('aria-pressed',b===t));renderRes();return}
+ if(ds.claim){const id=ds.claim,had=claims.includes(id);if(!had&&claims.length>=3){toast('You have 3 open requests. Cancel one to ask for this.');return}
+  claims=had?claims.filter(i=>i!==id):[...claims,id];store();dlg.close();toast(had?'Request cancelled':'Request sent. The giver will message you if they choose you.');if(RES[S.page])renderRes();else render();return}
+ if(ds.contact){premium(`${ds.contact} needs Premium. Browsing stays free.`);return}
+ if(ds.act==='premium'){premium('Message landlords, employers and sellers, and get alerts the minute something new is listed.');return}
+ if(ds.act==='alert'){premium('Alerts tell you the moment a new listing matches your search, so you see it before most people.');return}
+ if(ds.act==='pay'){dlg.close();toast('Prototype: checkout would open here');return}
+ if(ds.act==='report'){toast('Thanks. Our team will review this listing.');return}
+ if('close' in ds){dlg.close();return}
+ if(ds.open)detail(ds.open);
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset?.open&&e.target.tagName!=='BUTTON'){e.preventDefault();detail(e.target.dataset.open)}});
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(e.target.id==='fq'&&k){S[k].q=e.target.value;renderRes()}});
+document.addEventListener('change',e=>{const s=e.target.dataset.set;if(s){const [k,f]=s.split('.');S[k][f]=e.target.value;renderRes()}});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ if(f.id==='postF'){const t=$('pT').value;dlg.close();toast(`"${t}" would now be checked by our team, then go live.`);return}
+ if(f.id==='heroSearch'){const k={jobs:'j',rentals:'r',market:'m',free:'f'}[S.hs];S[k].q=$('hq').value;if(location.hash==='#'+S.hs)route();else location.hash=S.hs}
+});
+$('country').addEventListener('change',e=>{S.country=e.target.value;S.city='';S.r.max='any';S.sel='';render()});
+$('city').addEventListener('change',e=>{S.city=e.target.value;S.sel='';render()});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+const PAGES=['home','jobs','rentals','market','free','saved'];
+function route(){const h=location.hash.slice(1);S.page=PAGES.includes(h)?h:'home';if(dlg.open)dlg.close();render();scrollTo(0,0)}
+addEventListener('hashchange',route);
+addEventListener('resize',setHH);
+addEventListener('claude:export',e=>{if(LIST.length)e.detail.setRows('#app',LIST.map(x=>({Listing:x.t,Section:SEC[KSEC[x.kind]][0],Type:x.cat,Area:x.area,Verified:x.v?'Yes':'No'})))});
+route();
+}
+</script>
+</body>
+</html>
