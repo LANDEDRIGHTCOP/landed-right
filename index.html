@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Landed prototype</title>
-<meta name="claude:search" content="A clickable website prototype for students and newcomers in the UK, Australia and the USA, with sections for part-time jobs, rooms to rent, buying and selling second-hand items and a free stuff giveaway. Visitors pick a city, search and filter listings, open detailed listing pages, save favourites and see premium plans. Clean, photo-led marketplace design in white and deep teal, similar to a job board, room-finder and classifieds site.">
+<meta name="claude:search" content="A clickable website prototype for students and newcomers in the UK, Australia and the USA, with sections for part-time jobs, rooms to rent, buying and selling second-hand items a free stuff giveaway and a CV and resume maker with live preview. Visitors pick a city, search and filter listings, open detailed listing pages, save favourites and see premium plans. Clean, photo-led marketplace design in white and deep teal, similar to a job board, room-finder and classifieds site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -191,6 +191,60 @@ footer{border-top:1px solid var(--line);background:var(--panel);margin-top:20px}
 .legal{border-top:1px solid var(--line);padding-block:18px;font-size:13px;color:var(--soft);display:flex;gap:8px 20px;flex-wrap:wrap}
 @media(max-width:800px){.fcols{grid-template-columns:1fr 1fr}.fcols>div:first-child{grid-column:1/-1}}
 @media(prefers-reduced-motion:no-preference){.card .ph svg{transition:filter .15s}}
+
+/* cv maker */
+.cvl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:start;padding-block:18px 48px}
+.cvform{display:flex;flex-direction:column;gap:14px}
+.box{border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.box>summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;align-items:center;gap:10px;font:600 16px Onest,Inter,sans-serif}
+.box>summary::-webkit-details-marker{display:none}
+.box>summary .st{margin-left:auto;font:500 13px Inter;color:var(--soft)}
+.box>summary .st.ok{color:var(--ok)}
+.box .in{padding:0 18px 18px;display:grid;gap:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px}
+.fl{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600}
+.fl small{font-weight:400;color:var(--soft)}
+.fl input,.fl textarea,.fl select{font:16px Inter,sans-serif;color:var(--ink);border:1px solid var(--line);background:var(--bg);border-radius:10px;min-height:44px;padding:9px 12px;font-weight:400}
+.fl textarea{min-height:92px;resize:vertical;line-height:1.45}
+.ent{border:1px dashed var(--line);border-radius:12px;padding:14px;display:grid;gap:12px}
+.ent .eh{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.lnk{color:var(--brand);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;min-height:36px}
+.lnk.rm{color:var(--soft);margin-left:auto}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.sugg .chip{min-height:34px;font-size:13px}
+.cvside{position:sticky;top:calc(var(--hh,112px) + 16px);display:flex;flex-direction:column;gap:12px}
+.cvbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tpl{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.tpl button{padding:0 14px;min-height:40px;font-size:14px;font-weight:600;color:var(--soft);display:flex;gap:6px;align-items:center}
+.tpl button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.paperwrap{background:var(--panel);border-radius:16px;padding:clamp(10px,2vw,22px);max-height:calc(100vh - var(--hh,112px) - 150px);overflow:auto}
+.paper{background:#fff;color:#1d1f21;box-shadow:0 2px 14px rgb(0 0 0/.12);padding:clamp(18px,4vw,40px);font:13.5px/1.45 Inter,Arial,sans-serif;min-height:400px}
+.paper h1{font:700 26px/1.1 Onest,Arial,sans-serif;letter-spacing:-.01em}
+.paper .ct{color:#555;font-size:12.5px;margin-top:6px;display:flex;flex-wrap:wrap;gap:2px 14px}
+.paper h2{font:700 11.5px Inter,Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#0b6b61;border-bottom:1px solid #d9dedc;padding-bottom:4px;margin:18px 0 8px}
+.paper .row{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.paper .row b{font-weight:600}
+.paper .dt{color:#666;font-size:12.5px;white-space:nowrap}
+.paper ul{margin:4px 0 10px;padding-left:18px}
+.paper li{margin:2px 0}
+.paper .ph{color:#9aa0a3;font-style:italic}
+.paper.modern{padding:0;display:grid;grid-template-columns:34% 66%}
+.paper.modern .sidebar{background:#0b6b61;color:#fff;padding:clamp(16px,3vw,28px)}
+.paper.modern .sidebar h2{color:#bfe6df;border-color:rgb(255 255 255/.25)}
+.paper.modern .sidebar .ct{color:#dff3ef;flex-direction:column}
+.paper.modern .main{padding:clamp(16px,3vw,28px)}
+.score{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card)}
+.meter{height:8px;border-radius:99px;background:var(--panel);overflow:hidden;margin:8px 0 10px}
+.meter i{display:block;height:100%;background:var(--brand);border-radius:99px}
+.chk{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px}
+.chk li::before{content:"○";margin-right:8px;color:var(--soft)}
+.chk li.ok::before{content:"✓";color:var(--ok)}
+.tips{background:var(--brand-t);border-radius:14px;padding:14px 16px;font-size:14px}
+.tips b{display:block;margin-bottom:4px}
+.tips ul{margin:0;padding-left:18px}
+.cvpromo{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--brand-t);font-size:14px}
+@media(max-width:960px){.cvl{grid-template-columns:1fr}.cvside{position:static}.paperwrap{max-height:none}}
+@media print{@page{margin:12mm}body{background:#fff}header,footer,.phead,.cvform,.cvbar,.score,.tips,.cvpromo,.toast,dialog{display:none!important}.cvl{display:block;padding:0}.cvside{position:static}.paperwrap{padding:0;background:none;max-height:none;overflow:visible}.paper{box-shadow:none;padding:0;min-height:0}.paper.modern{padding:0}}
 </style>
 </head>
 <body>
@@ -206,6 +260,9 @@ footer{border-top:1px solid var(--line);background:var(--panel);margin-top:20px}
  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20.5H6z"/><path d="M14 3.5V8h4M9 12h6M9 15.5h6"/></symbol>
+ <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></symbol>
  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2.2 2.2 0 0 0 4 0"/></symbol>
 </svg>
 
@@ -226,6 +283,7 @@ footer{border-top:1px solid var(--line);background:var(--panel);margin-top:20px}
   <a href="#rentals" data-p="rentals"><svg class="i"><use href="#i-home"/></svg>Rooms</a>
   <a href="#market" data-p="market"><svg class="i"><use href="#i-tag"/></svg>Buy &amp; sell</a>
   <a href="#free" data-p="free"><svg class="i"><use href="#i-gift"/></svg>Free stuff</a>
+  <a href="#cv" data-p="cv"><svg class="i"><use href="#i-doc"/></svg><span id="cvNav">CV maker</span></a>
  </nav>
 </header>
 
@@ -234,7 +292,7 @@ footer{border-top:1px solid var(--line);background:var(--panel);margin-top:20px}
 <footer>
  <div class="wrap fcols">
   <div><div class="logo" style="font-size:20px">Landed</div><p class="sm soft" style="margin-top:8px;max-width:22em">Jobs, rooms and second-hand stuff for students and anyone new in town. UK, Australia and the USA.</p></div>
-  <div><h3>Find</h3><a href="#jobs">Part-time jobs</a><a href="#rentals">Rooms to rent</a><a href="#market">Buy &amp; sell</a><a href="#free">Free stuff</a></div>
+  <div><h3>Find</h3><a href="#cv">CV maker</a><a href="#jobs">Part-time jobs</a><a href="#rentals">Rooms to rent</a><a href="#market">Buy &amp; sell</a><a href="#free">Free stuff</a></div>
   <div><h3>For businesses</h3><a href="#home" data-post="job">Post a job</a><a href="#home" data-post="room">List a room</a><a href="#home">Pricing</a></div>
   <div><h3>Safety</h3><a href="#home">Avoiding rental scams</a><a href="#home">Meeting a buyer</a><a href="#home">Report a listing</a></div>
   <div><h3>Company</h3><a href="#home">About</a><a href="#home">Help centre</a><a href="#home">Contact</a></div>
@@ -277,7 +335,7 @@ const agoTxt=i=>i===0?'Today':i===1?'Yesterday':`${i+1} days ago`;
 const whenTxt=d=>d===0?'Collect today':d===1?'Collect tomorrow':`Collect in ${d} days`;
 let uid=0;
 const dist=x=>C[S.country].mi?(x.km*.62).toFixed(1)+' mi':x.km.toFixed(1)+' km';
-const nearTxt=()=>C[S.country].mi?'Under 2 miles':nearTxt();
+const nearTxt=()=>C[S.country].mi?'Under 2 miles':'Under 3 km';
 
 /* photo-style pictures */
 const RP=[['#ece5da','#dcd3c5','#c49a6c','#4a6f8a'],['#e3e8ea','#cfd7da','#a77b54','#b5523b'],['#efe9e1','#e0d6c8','#8f6a4b','#5d7a52'],['#e9e4ef','#d8d1e0','#b8906a','#2f5d73'],['#f1ece4','#e2d8ca','#9c7451','#c58b2b']];
@@ -374,7 +432,7 @@ const jobRow=(x,c,cur)=>`<div class="job" role="button" tabindex="0" data-open="
  <div>${heart(x)}</div></div>`;
 const jobPane=(x,c)=>`<div class="top">${mono(x)}<h2>${esc(x.t)}</h2>
  <p class="soft" style="margin-top:4px">${esc(x.by)} · ${esc(x.area)}, ${dist(x)} from campus</p>
- <div class="acts" style="margin-top:16px"><button class="btn" data-contact="Applying">Apply now</button><button class="btn o" data-save="${x.id}">${isS(x.id)?'Saved':'Save'}</button></div></div>
+ <div class="acts" style="margin-top:16px"><button class="btn" data-contact="Applying">Apply now</button><a class="btn o" href="#cv">${S.country==='uk'?'Make my CV':'Make my resume'}</a><button class="btn o" data-save="${x.id}">${isS(x.id)?'Saved':'Save'}</button></div></div>
  <div class="bd"><div class="facts"><div class="fact"><span>Pay</span><b>${rate(x,c)}/hr</b></div><div class="fact"><span>Hours</span><b>${x.hrs} a week</b></div><div class="fact"><span>Shifts</span><b>${esc(x.shift)}</b></div><div class="fact"><span>Posted</span><b>${agoTxt(x.ago)}</b></div></div>
  ${x.hrs>c.cap?`<div class="note">This job is ${x.hrs} hours a week. ${esc(c.visa)} Ask about fewer hours in term time.</div>`:`<div class="note" style="background:var(--brand-t)">${esc(c.visa)} This job fits.</div>`}
  <div class="prose"><h3>About the role</h3><p>${esc(x.by)} is looking for a reliable ${esc(x.t.toLowerCase())} to join the team in ${esc(x.area)}. Shifts are mostly ${esc(x.shift.toLowerCase())}, and the rota is set two weeks ahead so you can plan around classes. Training is given on your first shift.</p></div>
@@ -400,6 +458,7 @@ function home(d){
  </div></section>
  ${rail(`Rooms in ${esc(d.city)}`,'rentals',d.rooms,x=>roomCard(x,d.c))}
  ${rail('Part-time jobs','jobs',d.jobs,x=>`<div class="job" role="button" tabindex="0" data-open="${x.id}" style="grid-template-columns:44px minmax(0,1fr)">${mono(x,44)}<div><h3>${esc(x.t)}</h3><div class="sm soft">${esc(x.by)}</div><div class="pay">${rate(x,d.c)}/hr</div><div class="xs soft">${x.hrs} hrs · ${esc(x.shift)}</div></div></div>`)}
+ <section class="wrap" style="padding-top:18px"><div class="cvpromo">${ic('doc')}<span style="flex:1"><b>No local ${S.country==='uk'?'CV':'resume'} yet?</b> Make one in the format employers in ${S.country==='us'?'the USA':S.country==='uk'?'the UK':'Australia'} expect, in about 10 minutes. Free.</span><a class="btn" href="#cv">Make my ${S.country==='uk'?'CV':'resume'}</a></div></section>
  ${rail('Free to collect','free',d.free,freeCard)}
  ${rail('Buy &amp; sell','market',d.items,x=>itemCard(x,d.c))}
  <section class="trust sec" style="margin-top:clamp(28px,4vw,48px)"><div class="wrap"><h2 style="font-size:clamp(22px,2.4vw,28px);margin-bottom:24px">Built to keep newcomers safe</h2><div class="tgrid">
@@ -442,7 +501,7 @@ const RES={
  jobs:d=>{const f=S.j;let L=d.jobs.filter(x=>has(x,f.q)&&(f.cat==='All'||x.cat===f.cat)&&(f.hrs==='any'||x.hrs<=+f.hrs)&&(!f.visa||x.hrs<=d.c.cap)&&(!f.wkd||x.shift==='Weekends')&&(!f.near||x.km<3)&&(!f.ver||x.v));
   L.sort(f.sort==='pay'?(a,b)=>b.rate-a.rate:f.sort==='near'?(a,b)=>a.km-b.km:(a,b)=>a.ago-b.ago);
   const cur=L.find(x=>x.id===S.sel)||L[0];
-  return [L,rhead(L.length,'jobs',`<button class="btn o" data-act="alert">${ic('bell')}Job alerts</button>`,sortSel('j',[['new','Newest'],['pay','Highest pay'],['near','Nearest']]))+
+  return [L,rhead(L.length,'jobs',`<a class="btn o" href="#cv">${ic('doc')}${S.country==='uk'?'Build your CV':'Build your resume'}</a><button class="btn o" data-act="alert">${ic('bell')}Job alerts</button>`,sortSel('j',[['new','Newest'],['pay','Highest pay'],['near','Nearest']]))+
    (L.length?`<div class="jl"><div class="jlist">${L.map(x=>jobRow(x,d.c,x===cur)).join('')}</div><aside class="pane" id="pane">${jobPane(cur,d.c)}</aside></div>`:'<p class="empty">No jobs match these filters. Try removing one.</p>')]},
  rentals:d=>{const f=S.r;let L=d.rooms.filter(x=>has(x,f.q)&&(f.max==='any'||x.rent<=+f.max)&&(f.type==='All'||x.cat===f.type)&&(!f.bills||x.bills)&&(!f.video||x.video)&&(!f.furn||x.furn)&&(!f.ver||x.v));
   L.sort(f.sort==='near'?(a,b)=>a.km-b.km:f.sort==='soon'?(a,b)=>a.move-b.move:(a,b)=>a.rent-b.rent);
@@ -461,6 +520,117 @@ function savedPage(d){
  return `<div class="wrap phead"><h1>Saved</h1><p class="soft">Listings you've saved in ${esc(d.city)}, by section.</p></div><div class="wrap" style="padding-bottom:40px">${g.length?g.map(([t,a,fn,cl])=>`<section style="margin-top:28px"><h2 style="font-size:22px;margin-bottom:14px">${esc(t)} <span class="soft" style="font-weight:500">${a.length}</span></h2><div class="${cl}" style="padding-bottom:0">${a.map(fn).join('')}</div></section>`).join(''):'<p class="empty">Nothing saved yet. Tap the heart on any job, room or item.</p>'}</div>`;
 }
 
+
+/* ---------- CV maker ---------- */
+const CVR={
+ uk:{word:'CV',len:'1–2 pages',tips:['Call it a CV. Keep it to 1–2 pages.','Leave out a photo, date of birth, marital status and religion.','Put your most recent job first.','Say when you can work: a student visa allows up to 20 hours a week in term.','"References available on request" is fine.']},
+ au:{word:'resume',len:'2–3 pages',tips:['Australians say resume or CV. 2–3 pages is normal.','Leave out a photo and date of birth.','List referees or write "Referees available on request".','Say when you can work: a student visa allows up to 48 hours a fortnight in term.','Mention any RSA, RSG or barista certificate for hospitality jobs.']},
+ us:{word:'resume',len:'1 page',tips:['Call it a resume. Keep it to one page.','Leave out a photo, age and marital status.','Use strong action verbs and numbers ("served 120 customers a shift").','On an F-1 visa, aim at on-campus jobs, up to 20 hours a week in term.','References go on a separate sheet, only when asked.']}
+};
+const BULLETS={
+ 'Café & food':['Served 100+ customers a shift with fast, friendly service','Made espresso drinks to recipe and kept the bar clean','Handled cash and card payments and balanced the till'],
+ 'Retail':['Helped customers find products and answered questions','Restocked shelves and kept displays tidy','Worked the till and processed returns accurately'],
+ 'Delivery':['Completed 25+ deliveries a shift on time','Planned routes to save time in busy periods','Kept a 4.9-star customer rating'],
+ 'Tutoring':['Tutored 6 students in maths each week','Planned lessons around each student\'s weak spots','Raised a student\'s grade from C to A in one term'],
+ 'Campus & office':['Answered student questions at the front desk','Kept records up to date in spreadsheets','Organised events for 50+ new students'],
+ 'Volunteering':['Volunteered 4 hours a week at a local food bank','Sorted donations and packed food parcels','Welcomed and guided new volunteers']
+};
+const blankCV=()=>({name:'',title:'',email:'',phone:'',city:'',link:'',summary:'',hours:'',days:'',start:'',edu:[{school:'',course:'',dates:'',notes:''}],exp:[{role:'',org:'',place:'',dates:'',bullets:''}],skills:'',langs:'',refs:'on request',tpl:'classic'});
+const sampleCV=()=>({name:'Alex Morgan',title:'Business student looking for part-time café or retail work',email:'alex.morgan@example.com',phone:'07700 900123',city:'',link:'',summary:'First-year business student who is friendly, reliable and quick to learn. Two years of café and retail experience, comfortable in busy shifts and happy working weekends.',hours:'Up to 20 hours a week in term, full time in holidays',days:'Evenings and weekends',start:'Now',
+ edu:[{school:'University (your university)',course:'BSc Business Management',dates:'2026 – 2029',notes:'First-year modules: marketing, accounting, economics'},{school:'Your school or college',course:'Higher secondary, commerce',dates:'2024 – 2026',notes:'Final grade: 91%'}],
+ exp:[{role:'Barista (part-time)',org:'Family-run café',place:'Home city',dates:'2024 – 2026',bullets:'Served 100+ customers a shift with fast, friendly service\nMade espresso drinks to recipe and kept the bar clean\nTrained two new staff members'},{role:'Retail assistant (summer)',org:'Clothing shop',place:'Home city',dates:'Summer 2025',bullets:'Helped customers find sizes and styles\nRestocked shelves and kept displays tidy'}],
+ skills:'Customer service, Cash handling, Teamwork, Food hygiene, Microsoft Excel, Social media',langs:'English (fluent), Hindi (native)',refs:'on request',tpl:'classic',sample:1});
+let CV;try{CV=S.cv||JSON.parse(localStorage.getItem('landed-cv')||'null')}catch(e){}
+if(!CV)CV=sampleCV();S.cv=CV;
+const saveCV=()=>{S.cv=CV;try{localStorage.setItem('landed-cv',JSON.stringify(CV))}catch(e){}};
+const cvWord=()=>CVR[S.country].word;
+const lines=t=>String(t||'').split('\n').map(x=>x.replace(/^[\s•\-*]+/,'').trim()).filter(Boolean);
+const words=t=>String(t||'').trim().split(/\s+/).filter(Boolean).length;
+const fl=(path,label,ph='',hint='',type='text')=>{const v=path.split('.').reduce((o,k)=>o?.[k],CV)??'';const id='cv-'+path.replace(/\./g,'-');
+ return `<label class="fl" for="${id}">${label}${hint?` <small>${hint}</small>`:''}${type==='area'?`<textarea id="${id}" data-cv="${path}" placeholder="${esc(ph)}">${esc(v)}</textarea>`:`<input id="${id}" data-cv="${path}" type="${type}" placeholder="${esc(ph)}" value="${esc(v)}">`}</label>`};
+function cvChecks(){const c=CV,ex=c.exp.filter(e=>e.role||e.org);return [
+ ['Name, email and phone',!!(c.name&&c.email&&c.phone)],
+ ['Summary of 25–70 words',words(c.summary)>=25&&words(c.summary)<=70],
+ ['When you can work',!!(c.hours||c.days)],
+ ['At least one job or volunteering role',ex.length>0],
+ ['3+ bullet points for your latest role',lines(ex[0]?.bullets).length>=3],
+ ['Education',c.edu.some(e=>e.school||e.course)],
+ ['At least 5 skills',c.skills.split(',').filter(x=>x.trim()).length>=5]]}
+const st=(ok,t)=>`<span class="st ${ok?'ok':''}">${ok?'Done':t}</span>`;
+function cvForm(){const c=CV,ch=cvChecks();
+ const expE=c.exp.map((e,i)=>`<div class="ent"><div class="eh">Role ${i+1}${c.exp.length>1?`<button class="lnk rm" data-cvdel="exp.${i}">${ic('x')}Remove</button>`:''}</div>
+  <div class="two">${fl(`exp.${i}.role`,'Job title','Barista')}${fl(`exp.${i}.org`,'Employer','Corner Cup Café')}</div>
+  <div class="two">${fl(`exp.${i}.place`,'Location','London')}${fl(`exp.${i}.dates`,'Dates','Jan 2025 – now')}</div>
+  ${fl(`exp.${i}.bullets`,'What you did','One point per line','start each with a verb','area')}
+  <div class="sugg"><span class="xs soft">Add example points:</span>${Object.keys(BULLETS).map(k=>`<button class="chip" data-cvsug="${i}|${k}">${k}</button>`).join('')}</div></div>`).join('');
+ const eduE=c.edu.map((e,i)=>`<div class="ent"><div class="eh">Education ${i+1}${c.edu.length>1?`<button class="lnk rm" data-cvdel="edu.${i}">${ic('x')}Remove</button>`:''}</div>
+  <div class="two">${fl(`edu.${i}.course`,'Course or qualification','BSc Computer Science')}${fl(`edu.${i}.school`,'University or school','University of Leeds')}</div>
+  <div class="two">${fl(`edu.${i}.dates`,'Dates','2026 – 2029')}${fl(`edu.${i}.notes`,'Grades or highlights','Optional')}</div></div>`).join('');
+ return `<div class="cvform">
+ ${c.sample?`<div class="cvpromo"><span style="flex:1">This is an example ${cvWord()} to show how it works. Replace it with your own details, or start fresh.</span><button class="btn o" data-cvact="clear">Start blank</button></div>`:''}
+ <details class="box" open><summary>Your details${st(ch[0][1],'Needed')}</summary><div class="in">
+  <div class="two">${fl('name','Full name','Alex Morgan')}${fl('title','Headline','Student looking for café work')}</div>
+  <div class="two">${fl('email','Email','you@example.com','','email')}${fl('phone','Phone','07700 900123','','tel')}</div>
+  <div class="two">${fl('city','City',D.city)}${fl('link','LinkedIn or portfolio','Optional')}</div></div></details>
+ <details class="box" open><summary>Summary${st(ch[1][1],words(c.summary)+' words')}</summary><div class="in">${fl('summary','About you','Who you are, what you are good at, and what work you want.','2–3 sentences','area')}</div></details>
+ <details class="box"><summary>Availability${st(ch[2][1],'Recommended')}</summary><div class="in">
+  <p class="sm soft">${esc(D.c.visa)}</p>
+  <div class="two">${fl('hours','Hours','Up to 20 hours a week in term')}${fl('days','Days','Evenings and weekends')}</div>${fl('start','Can start','Now')}</div></details>
+ <details class="box" open><summary>Experience${st(ch[3][1]&&ch[4][1],'Add bullet points')}</summary><div class="in">${expE}<button class="lnk" data-cvadd="exp">${ic('plus')}Add another role</button>
+  <p class="xs soft">No work experience yet? Add volunteering, a society role, or a school project.</p></div></details>
+ <details class="box"><summary>Education${st(ch[5][1],'Needed')}</summary><div class="in">${eduE}<button class="lnk" data-cvadd="edu">${ic('plus')}Add education</button></div></details>
+ <details class="box"><summary>Skills and languages${st(ch[6][1],'Add more')}</summary><div class="in">
+  ${fl('skills','Skills','Customer service, Teamwork, Excel','separate with commas','area')}${fl('langs','Languages','English (fluent), Hindi (native)')}
+  <label class="fl" for="cv-refs">References<select id="cv-refs" data-cv="refs"><option value="on request" ${c.refs==='on request'?'selected':''}>Available on request</option><option value="none" ${c.refs==='none'?'selected':''}>Leave out</option></select></label></div></details>
+ </div>`}
+function cvPaper(){const c=CV,P=(v,ph)=>v?esc(v):`<span class="ph">${ph}</span>`;
+ const ct=[c.email,c.phone,c.city,c.link].filter(Boolean).map(esc);
+ const exp=c.exp.filter(e=>e.role||e.org||e.bullets).map(e=>`<div class="row"><span><b>${P(e.role,'Job title')}</b>${e.org?', '+esc(e.org):''}${e.place?', '+esc(e.place):''}</span><span class="dt">${esc(e.dates)}</span></div>${lines(e.bullets).length?`<ul>${lines(e.bullets).map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`:'<div style="height:8px"></div>'}`).join('')||'<p class="ph">Your jobs and volunteering appear here.</p>';
+ const edu=c.edu.filter(e=>e.school||e.course).map(e=>`<div class="row"><span><b>${P(e.course,'Course')}</b>${e.school?', '+esc(e.school):''}</span><span class="dt">${esc(e.dates)}</span></div>${e.notes?`<div style="margin-bottom:8px">${esc(e.notes)}</div>`:'<div style="height:8px"></div>'}`).join('')||'<p class="ph">Your education appears here.</p>';
+ const sk=c.skills.split(',').map(x=>x.trim()).filter(Boolean);
+ const avail=[c.hours,c.days,c.start&&'Can start: '+c.start].filter(Boolean).map(esc).join('<br>');
+ const head=`<h1>${P(c.name,'Your name')}</h1>${c.title?`<div style="margin-top:4px;font-weight:500">${esc(c.title)}</div>`:''}`;
+ const refs=c.refs==='on request'?`<h2>${S.country==='au'?'Referees':'References'}</h2><p>Available on request</p>`:'';
+ if(c.tpl==='modern')return `<div class="paper modern" id="paper"><div class="sidebar">${head}<div class="ct">${ct.map(x=>`<span>${x}</span>`).join('')}</div>
+  ${avail?`<h2>Availability</h2><p>${avail}</p>`:''}${sk.length?`<h2>Skills</h2><ul style="padding-left:16px">${sk.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}${c.langs?`<h2>Languages</h2><p>${esc(c.langs)}</p>`:''}</div>
+  <div class="main">${c.summary?`<h2 style="margin-top:0">Profile</h2><p>${esc(c.summary)}</p>`:''}<h2>Experience</h2>${exp}<h2>Education</h2>${edu}${refs}</div></div>`;
+ return `<div class="paper" id="paper">${head}<div class="ct">${ct.length?ct.map(x=>`<span>${x}</span>`).join(''):'<span class="ph">Email · Phone · City</span>'}</div>
+  ${c.summary?`<h2>Profile</h2><p>${esc(c.summary)}</p>`:''}<h2>Experience</h2>${exp}<h2>Education</h2>${edu}
+  ${sk.length?`<h2>Skills</h2><p>${sk.map(esc).join(' · ')}</p>`:''}${c.langs?`<h2>Languages</h2><p>${esc(c.langs)}</p>`:''}${avail?`<h2>Availability</h2><p>${avail}</p>`:''}${refs}</div>`}
+function cvScore(){const ch=cvChecks(),n=ch.filter(x=>x[1]).length,pct=Math.round(n/ch.length*100);
+ return `<div class="score"><div style="display:flex;justify-content:space-between;font-weight:600"><span>${cvWord()[0].toUpperCase()+cvWord().slice(1)} strength</span><span>${pct}%</span></div><div class="meter"><i style="width:${pct}%"></i></div><ul class="chk">${ch.map(([t,ok])=>`<li class="${ok?'ok':''}">${t}</li>`).join('')}</ul></div>`}
+function cvPage(d){const r=CVR[S.country],W=r.word,Wc=W[0].toUpperCase()+W.slice(1);
+ return `<div class="wrap phead"><div class="crumb"><a href="#home">Home</a><span>/</span><a href="#jobs">Part-time jobs</a><span>/</span><span>${Wc} maker</span></div>
+ <h1>Make a ${W} employers in ${esc(S.country==='us'?'the USA':S.country==='uk'?'the UK':'Australia')} expect</h1><p class="soft">Fill in the form and watch your ${W} build on the right. ${r.len}, in the local format. Saved in this browser as you type.</p></div>
+ <div class="wrap cvl"><div id="cvForm">${cvForm()}</div>
+ <div class="cvside"><div class="cvbar"><div class="tpl" role="group" aria-label="Template"><button data-cvtpl="classic" aria-pressed="${CV.tpl==='classic'}">Classic</button><button data-cvtpl="modern" aria-pressed="${CV.tpl==='modern'}">Modern ${ic('lock')}</button></div><span class="sp"></span>
+  <button class="btn o" data-cvact="copy">${ic('copy')}Copy text</button><button class="btn" data-cvact="pdf">${ic('dl')}Download PDF</button></div>
+  <div class="paperwrap" id="cvPrev">${cvPaper()}</div>
+  <div id="cvScore">${cvScore()}</div>
+  <div class="tips"><b>${esc(d.city)}: ${esc(W)} tips</b><ul>${r.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>
+  <div class="cvpromo"><span style="flex:1">Done? Apply to jobs near you with your ${W}.</span><a class="btn" href="#jobs">Find jobs</a></div></div></div>`}
+const cvUpdate=()=>{saveCV();$('cvPrev').innerHTML=cvPaper();$('cvScore').innerHTML=cvScore()};
+const cvRedraw=()=>{saveCV();const open=[...document.querySelectorAll('#cvForm details')].map(d=>d.open);$('cvForm').innerHTML=cvForm();document.querySelectorAll('#cvForm details').forEach((d,i)=>{if(open[i]!==undefined)d.open=open[i]});cvUpdate()};
+function cvText(){const c=CV,out=[c.name,c.title,[c.email,c.phone,c.city,c.link].filter(Boolean).join(' | '),''];
+ if(c.summary)out.push('PROFILE',c.summary,'');
+ out.push('EXPERIENCE');c.exp.filter(e=>e.role||e.org).forEach(e=>{out.push([e.role,e.org,e.place].filter(Boolean).join(', ')+(e.dates?'  ('+e.dates+')':''));lines(e.bullets).forEach(b=>out.push('- '+b));out.push('')});
+ out.push('EDUCATION');c.edu.filter(e=>e.school||e.course).forEach(e=>{out.push([e.course,e.school].filter(Boolean).join(', ')+(e.dates?'  ('+e.dates+')':''));if(e.notes)out.push(e.notes);out.push('')});
+ if(c.skills)out.push('SKILLS',c.skills,'');if(c.langs)out.push('LANGUAGES',c.langs,'');
+ if(c.hours||c.days)out.push('AVAILABILITY',[c.hours,c.days,c.start&&'Can start: '+c.start].filter(Boolean).join('. '),'');
+ if(c.refs==='on request')out.push((S.country==='au'?'REFEREES':'REFERENCES')+': available on request');
+ return out.filter((x,i,a)=>!(x===''&&a[i-1]==='')).join('\n').trim()}
+document.addEventListener('input',e=>{const p=e.target.dataset.cv;if(!p)return;const ks=p.split('.');let o=CV;for(let i=0;i<ks.length-1;i++)o=o[ks[i]];o[ks.at(-1)]=e.target.value;if(CV.sample){delete CV.sample}cvUpdate()});
+document.addEventListener('change',e=>{if(e.target.dataset.cv==='refs')cvUpdate()});
+document.addEventListener('click',e=>{const t=e.target.closest('[data-cvadd],[data-cvdel],[data-cvsug],[data-cvtpl],[data-cvact]');if(!t)return;const ds=t.dataset;e.preventDefault();
+ if(ds.cvadd){CV[ds.cvadd].push(ds.cvadd==='exp'?{role:'',org:'',place:'',dates:'',bullets:''}:{school:'',course:'',dates:'',notes:''});cvRedraw();return}
+ if(ds.cvdel){const [k,i]=ds.cvdel.split('.');CV[k].splice(+i,1);cvRedraw();return}
+ if(ds.cvsug){const [i,k]=ds.cvsug.split('|'),ex=CV.exp[+i],have=lines(ex.bullets),add=BULLETS[k].filter(b=>!have.includes(b));ex.bullets=[...have,...add].join('\n');delete CV.sample;cvRedraw();toast('Added example points. Edit them so they are true for you.');return}
+ if(ds.cvtpl){if(ds.cvtpl==='modern'){premium('The Modern template is part of Premium, along with tailoring your '+cvWord()+' to each job.');return}CV.tpl='classic';cvRedraw();document.querySelectorAll('[data-cvtpl]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cvtpl===CV.tpl));return}
+ if(ds.cvact==='clear'){CV=blankCV();S.cv=CV;cvRedraw();toast('Started a blank '+cvWord()+'.');return}
+ if(ds.cvact==='copy'){navigator.clipboard.writeText(cvText()).then(()=>toast('Copied. Paste it into an application form or email.'),()=>toast('Copy is blocked here. Select the preview text instead.'));return}
+ if(ds.cvact==='pdf'){try{window.print()}catch(_){toast('Downloading is blocked in this preview. Open the live site to save as PDF.')}return}
+});
+
 let D,LIST=[];
 const setHH=()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');
 function renderRes(){if(!RES[S.page])return;const [L,h]=RES[S.page](D);LIST=L;$('res').innerHTML=h}
@@ -471,7 +641,8 @@ function render(){
  $('city').innerHTML=D.cities.map(c=>opt(c,D.city)).join('');
  document.querySelectorAll('[data-p]').forEach(a=>a.dataset.p===S.page?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  savedCount();
- if(S.page==='home'){LIST=[];$('app').innerHTML=home(D)}else if(S.page==='saved')$('app').innerHTML=savedPage(D);else{$('app').innerHTML=PAGE[S.page](D);renderRes()}
+ $('cvNav').textContent=S.country==='uk'?'CV maker':'Resume maker';
+ if(S.page==='cv'){LIST=[];$('app').innerHTML=cvPage(D)}else if(S.page==='home'){LIST=[];$('app').innerHTML=home(D)}else if(S.page==='saved')$('app').innerHTML=savedPage(D);else{$('app').innerHTML=PAGE[S.page](D);renderRes()}
  setHH();
 }
 
@@ -555,7 +726,7 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
 $('country').addEventListener('change',e=>{S.country=e.target.value;S.city='';S.r.max='any';S.sel='';render()});
 $('city').addEventListener('change',e=>{S.city=e.target.value;S.sel='';render()});
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-const PAGES=['home','jobs','rentals','market','free','saved'];
+const PAGES=['home','jobs','rentals','market','free','saved','cv'];
 function route(){const h=location.hash.slice(1);S.page=PAGES.includes(h)?h:'home';if(dlg.open)dlg.close();render();scrollTo(0,0)}
 addEventListener('hashchange',route);
 addEventListener('resize',setHH);
