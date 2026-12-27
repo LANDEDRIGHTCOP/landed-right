@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Landed prototype</title>
+<title>Landed Right</title>
 <link rel="canonical" href="https://landed-right.com/">
 <meta name="claude:search" content="A clickable website prototype for students and newcomers in the UK, Australia and the USA, with sections for part-time jobs, rooms to rent, buying and selling second-hand items a free stuff giveaway and a CV and resume maker with live preview. Visitors pick a city, search and filter listings, open detailed listing pages, save favourites and see premium plans. Clean, photo-led marketplace design in white and deep teal, similar to a job board, room-finder and classifieds site.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,6 +52,7 @@ header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px s
 
 .hero{background:var(--brand-t)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;padding-block:clamp(28px,5vw,64px);align-items:center}
+.hero .cap{font-weight:600;color:var(--brand);margin-bottom:12px;font-size:16px}
 .hero h1{font-size:clamp(34px,4.6vw,52px);font-weight:800;letter-spacing:-.03em}
 .hero .lede{font-size:18px;margin:14px 0 22px;max-width:30em;color:var(--soft)}
 .sbox{background:var(--card);border-radius:16px;box-shadow:0 10px 30px rgb(0 40 35/.1);border:1px solid var(--line);overflow:hidden}
@@ -269,7 +270,7 @@ footer{border-top:1px solid var(--line);background:var(--panel);margin-top:20px}
 
 <header>
  <div class="wrap hd">
-  <a class="logo" href="#home" aria-label="Landed home"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--brand)"/><path d="M7 15.5 14 9l7 6.5V21H7z" fill="#fff"/><path d="M12 21v-4h4v4" fill="var(--brand)"/></svg>Landed</a>
+  <a class="logo" href="#home" aria-label="Landed Right home"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="8" fill="var(--brand)"/><path d="M7 15.5 14 9l7 6.5V21H7z" fill="#fff"/><path d="M12 21v-4h4v4" fill="var(--brand)"/></svg>Landed Right</a>
   <div class="loc">
    <select id="country" class="sel" aria-label="Country"><option value="uk">UK</option><option value="au">Australia</option><option value="us">USA</option></select>
    <select id="city" class="sel" aria-label="City"></select>
@@ -292,13 +293,13 @@ footer{border-top:1px solid var(--line);background:var(--panel);margin-top:20px}
 
 <footer>
  <div class="wrap fcols">
-  <div><div class="logo" style="font-size:20px">Landed</div><p class="sm soft" style="margin-top:8px;max-width:22em">Jobs, rooms and second-hand stuff for students and anyone new in town. UK, Australia and the USA.</p></div>
+  <div><div class="logo" style="font-size:20px">Landed Right</div><p class="sm" style="margin-top:6px;font-weight:600;color:var(--brand)">You've landed in the right place to find what you need, and get it all sorted.</p><p class="sm soft" style="margin-top:8px;max-width:22em">Jobs, rooms and second-hand stuff for students and anyone new in town. UK, Australia and the USA.</p></div>
   <div><h3>Find</h3><a href="#cv">CV maker</a><a href="#jobs">Part-time jobs</a><a href="#rentals">Rooms to rent</a><a href="#market">Buy &amp; sell</a><a href="#free">Free stuff</a></div>
   <div><h3>For businesses</h3><a href="#home" data-post="job">Post a job</a><a href="#home" data-post="room">List a room</a><a href="#home">Pricing</a></div>
   <div><h3>Safety</h3><a href="#home">Avoiding rental scams</a><a href="#home">Meeting a buyer</a><a href="#home">Report a listing</a></div>
   <div><h3>Company</h3><a href="#home">About</a><a href="#home">Help centre</a><a href="#home">Contact</a></div>
  </div>
- <div class="wrap legal"><span>Prototype with sample listings. Names, prices and pay are illustrative.</span><span>Landed lists opportunities. It doesn't place people in jobs or guarantee them.</span></div>
+ <div class="wrap legal"><span>Prototype with sample listings. Names, prices and pay are illustrative.</span><span>Landed Right lists opportunities. It doesn't place people in jobs or guarantee them.</span></div>
 </footer>
 
 <dialog id="dlg" aria-label="Details"><div id="dlgIn"></div></dialog>
@@ -449,6 +450,7 @@ function home(d){
  const feed=[[d.rooms[1],roomPhoto(1),money(d.rooms[1].rent,d.c.cur)+'/'+d.c.ru],[d.jobs[0],null,rate(d.jobs[0],d.c)+'/hr'],[d.free[1],itemPhoto(d.free[1].ph,d.free[1].n),'Free'],[d.items[0],itemPhoto('bike',0),money(d.items[0].price,d.c.cur)],[d.rooms[2],roomPhoto(2),money(d.rooms[2].rent,d.c.cur)+'/'+d.c.ru]];
  const rail=(t,h,arr,fn)=>`<section class="wrap sec" style="padding-bottom:0"><div class="sech"><h2>${t}</h2><a href="#${h}">See all ${arr.length}</a></div><div class="rail">${arr.slice(0,4).map(fn).join('')}</div></section>`;
  return `<section class="hero"><div class="wrap"><div>
+  <p class="cap">You've landed in the right place to find what you need, and get it all sorted.</p>
   <h1>New in ${esc(d.city)}? Get a job, a room and your stuff sorted.</h1>
   <p class="lede">Part-time work near campus, checked rooms, and second-hand or free things from people nearby.</p>
   <div class="sbox"><div class="seg" role="group" aria-label="Search in">${Object.entries(SEC).map(([k,[t,i]])=>`<button data-hs="${k}" aria-pressed="${S.hs===k}">${ic(i)}${t}</button>`).join('')}</div>

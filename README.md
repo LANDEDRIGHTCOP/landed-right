@@ -1,4 +1,6 @@
-# Landed
+# Landed Right
+
+*You've landed in the right place to find what you need, and get it all sorted.*
 
 Jobs, rooms and second-hand stuff for students and newcomers in the UK, Australia and the USA.
 
