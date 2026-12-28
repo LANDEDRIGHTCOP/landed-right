@@ -1,0 +1,105 @@
+rules_version = '2';
+// Landed Right security rules.
+// Public: live listings. Signed-in, verified users: post, see contact details, request free items.
+// Admins (a document in /admins/{uid}) approve jobs and rooms and handle reports.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function verified() { return signedIn() && request.auth.token.email_verified == true; }
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid)); }
+    function str(v, max) { return v is string && v.size() <= max; }
+    function okUrl(u) {
+      return u is string && u.size() < 1000 &&
+        (u.matches('^https://firebasestorage[.]googleapis[.]com/.*') || u.matches('^http://(127[.]0[.]0[.]1|localhost):9199/.*'));
+    }
+    function okPhotos(p) {
+      return p is list && p.size() <= 6
+        && (p.size() < 1 || okUrl(p[0])) && (p.size() < 2 || okUrl(p[1]))
+        && (p.size() < 3 || okUrl(p[2])) && (p.size() < 4 || okUrl(p[3]))
+        && (p.size() < 5 || okUrl(p[4])) && (p.size() < 6 || okUrl(p[5]));
+    }
+    function common(d) {
+      return d.keys().hasOnly(['kind','status','market','title','desc','area','photos','ownerId','ownerName','createdAt',
+                               'employer','cat','rate','hrs','shift','rent','roomType','bills','furnished','video','sharing',
+                               'available','price','cond','leaving','collectBy'])
+        && d.kind in ['job','room','item','free']
+        && d.market == 'melbourne'
+        && str(d.title, 100) && d.title.size() >= 3
+        && str(d.desc, 2000) && str(d.area, 60) && str(d.ownerName, 60)
+        && okPhotos(d.photos)
+        && d.ownerId == request.auth.uid
+        && d.createdAt == request.time
+        && d.status == ((d.kind == 'job' || d.kind == 'room') ? 'pending' : 'live');
+    }
+    function byKind(d) {
+      return (d.kind == 'job' && str(d.employer, 80) && d.employer.size() >= 2 && str(d.cat, 30)
+                && d.rate is number && d.rate > 0 && d.rate < 500
+                && d.hrs is number && d.hrs > 0 && d.hrs <= 60 && str(d.shift, 30))
+        || (d.kind == 'room' && d.rent is number && d.rent > 0 && d.rent < 10000 && str(d.roomType, 30)
+                && d.bills is bool && d.furnished is bool && d.video is bool
+                && d.sharing is int && d.sharing >= 0 && d.sharing <= 20 && str(d.available, 10))
+        || (d.kind == 'item' && d.price is number && d.price >= 0 && d.price < 1000000
+                && str(d.cat, 30) && str(d.cond, 30) && d.leaving is bool)
+        || (d.kind == 'free' && str(d.cat, 30) && str(d.collectBy, 10));
+    }
+
+    match /listings/{id} {
+      allow read: if resource.data.status == 'live'
+        || (signedIn() && resource.data.ownerId == request.auth.uid)
+        || isAdmin();
+      allow create: if verified() && common(request.resource.data) && byKind(request.resource.data);
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['live', 'pending', 'hidden', 'rejected'];
+      allow delete: if (signedIn() && resource.data.ownerId == request.auth.uid) || isAdmin();
+
+      function listing() { return get(/databases/$(database)/documents/listings/$(id)).data; }
+
+      // Contact details, readable only by verified users.
+      match /private/{docId} {
+        allow read: if verified() && (listing().status == 'live' || listing().ownerId == request.auth.uid || isAdmin());
+        allow create: if verified() && docId == 'contact'
+          && getAfter(/databases/$(database)/documents/listings/$(id)).data.ownerId == request.auth.uid
+          && request.resource.data.keys().hasOnly(['email', 'phone'])
+          && str(request.resource.data.email, 120) && str(request.resource.data.phone, 30)
+          && (request.resource.data.email.size() > 0 || request.resource.data.phone.size() > 0);
+        allow delete: if signedIn() && (listing().ownerId == request.auth.uid || isAdmin());
+      }
+
+      // "I want this" requests on free items. The giver sees them all; requesters see their own.
+      match /requests/{uid} {
+        allow create: if verified() && uid == request.auth.uid
+          && listing().status == 'live' && listing().kind == 'free' && listing().ownerId != uid
+          && request.resource.data.keys().hasOnly(['name', 'email', 'msg', 'createdAt'])
+          && str(request.resource.data.name, 60) && str(request.resource.data.email, 120)
+          && str(request.resource.data.msg, 500) && request.resource.data.createdAt == request.time;
+        allow read: if signedIn() && (uid == request.auth.uid || listing().ownerId == request.auth.uid || isAdmin());
+        allow delete: if signedIn() && (uid == request.auth.uid || listing().ownerId == request.auth.uid || isAdmin());
+      }
+    }
+
+    match /users/{uid} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'saved', 'requested', 'createdAt'])
+        && request.resource.data.saved is list && request.resource.data.saved.size() <= 300
+        && request.resource.data.requested is list && request.resource.data.requested.size() <= 50;
+    }
+
+    match /reports/{id} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['listingId', 'listingTitle', 'reason', 'details', 'reporterId', 'createdAt', 'status'])
+        && request.resource.data.reporterId == request.auth.uid
+        && request.resource.data.status == 'open'
+        && request.resource.data.createdAt == request.time
+        && str(request.resource.data.listingId, 40) && str(request.resource.data.listingTitle, 100)
+        && str(request.resource.data.reason, 40) && str(request.resource.data.details, 1000);
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+    }
+  }
+}

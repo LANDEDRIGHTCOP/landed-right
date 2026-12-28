@@ -1,0 +1,14 @@
+rules_version = '2';
+// Listing photos: anyone can view; only the verified owner can upload (images under 3 MB) or delete.
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /listings/{uid}/{listingId}/{file} {
+      allow read: if true;
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.auth.token.email_verified == true
+        && request.resource.size < 3 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+  }
+}
